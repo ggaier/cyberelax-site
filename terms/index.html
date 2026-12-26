@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cyberelax 服务条款：7 天免费体验与一次性非消耗型买断（无自动续费）、恢复购买、退款与撤销边界、可接受使用及适用法律与争议解决。适用于 iOS 与 Android。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<title>服务条款 · Cyberelax</title>
+<style>
+  :root{
+    --bg:#f5f7f8;
+    --panel:#ffffff;
+    --panel-alt:#f0f3f5;
+    --ink:#1b2227;
+    --ink-2:#3f4c55;
+    --muted:#68757e;
+    --line:#e1e6e9;
+    --line-strong:#cbd4d9;
+    --ember:#f5a45a;
+    --ember-deep:#96501a;
+    --ember-soft:#fff4e8;
+    --warn-line:#e9c9a1;
+    --head:#0f1214;
+    --head-ink:#eaeaea;
+    --shadow:0 1px 2px rgba(16,24,30,.04), 0 8px 28px rgba(16,24,30,.05);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1214;
+      --panel:#171b1e;
+      --panel-alt:#1f2529;
+      --ink:#eaeaea;
+      --ink-2:#c3ccd3;
+      --muted:#8a949d;
+      --line:#2a333a;
+      --line-strong:#3a464e;
+      --ember:#f5a45a;
+      --ember-deep:#f5a45a;
+      --ember-soft:#2b2118;
+      --warn-line:#6a4a28;
+      --head:#171b1e;
+      --head-ink:#eaeaea;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15.5px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  a{color:var(--ember-deep);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+  a:hover{text-decoration-thickness:2px}
+
+  /* masthead */
+  .masthead{background:var(--head);color:var(--head-ink);border-bottom:1px solid var(--line)}
+  .masthead-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px;padding:10px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:.02em;font-size:16px;text-decoration:none;color:var(--head-ink)}
+  .brand:hover{text-decoration:none}
+  .brand .spark{width:11px;height:11px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 5px rgba(245,164,90,.16),0 0 18px rgba(245,164,90,.55);flex:0 0 auto}
+  .brand .sub{font-weight:400;color:#8a949d;font-size:12.5px;margin-left:2px}
+  .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .lang-switch{display:inline-flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px}
+  .lang-switch button,.ghost-btn{
+    font:inherit;font-size:13px;line-height:1;cursor:pointer;border:0;border-radius:999px;
+    padding:9px 14px;color:#c3ccd3;background:transparent;transition:.18s ease;white-space:nowrap;
+  }
+  .lang-switch button[aria-pressed="true"]{background:var(--ember);color:#171b1e;font-weight:650}
+  .ghost-btn{border:1px solid rgba(255,255,255,.18)}
+  .ghost-btn:hover{color:#fff;border-color:var(--ember)}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+
+  /* layout */
+  .layout{display:grid;grid-template-columns:228px minmax(0,1fr);gap:36px;padding:38px 0 72px}
+  .toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding-right:6px}
+  .toc h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:700}
+  .toc nav{display:none}
+  .toc nav.is-active{display:block}
+  .toc a{display:block;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.5;padding:6px 0 6px 12px;border-left:2px solid var(--line)}
+  .toc a:hover{color:var(--ember-deep);border-left-color:var(--ember)}
+  main{min-width:0}
+
+  /* hero */
+  .hero{
+    background:var(--head);color:var(--head-ink);border-radius:var(--radius);
+    padding:34px 36px 30px;margin-bottom:24px;position:relative;overflow:hidden;
+  }
+  .hero:after{content:"";position:absolute;right:-90px;top:-110px;width:290px;height:290px;border-radius:50%;
+    background:radial-gradient(circle,rgba(245,164,90,.22),rgba(245,164,90,0) 68%);pointer-events:none}
+  .eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember);font-weight:700;margin:0 0 12px}
+  .hero h1{font-size:31px;line-height:1.3;margin:0 0 8px;font-weight:680;letter-spacing:.01em}
+  .hero .lede{color:#aab4bb;font-size:14.5px;margin:0 0 22px;max-width:62ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+  .meta span{font-size:12px;color:#c3ccd3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 11px}
+
+  /* content blocks */
+  article{display:block}
+  article[hidden]{display:none}
+  section{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 30px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:24px;
+  }
+  section h2{font-size:19px;line-height:1.45;margin:0 0 6px;font-weight:660;letter-spacing:.01em}
+  section h2 .num{color:var(--ember-deep);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:700}
+  section p{margin:12px 0;color:var(--ink-2)}
+  section ul,section ol{margin:12px 0;padding-left:22px;color:var(--ink-2)}
+  section li{margin:7px 0}
+  strong{color:var(--ink);font-weight:650}
+  .fine{font-size:13.5px;color:var(--muted)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12.5px;background:var(--panel-alt);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink-2);word-break:break-word}
+
+  .callout{border-radius:10px;padding:16px 18px;margin:16px 0;font-size:14.5px;line-height:1.75}
+  .callout p{margin:6px 0}
+  .key{background:var(--panel-alt);border:1px solid var(--line);border-left:3px solid var(--ember)}
+  .warn{background:var(--ember-soft);border:1px solid var(--warn-line)}
+
+  .quick-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .pill-link{
+    display:inline-block;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;
+    background:var(--panel-alt);border:1px solid var(--line-strong);color:var(--ink);text-decoration:none;
+  }
+  .pill-link:hover{border-color:var(--ember);color:var(--ember-deep);text-decoration:none}
+
+  footer{
+    border-top:1px solid var(--line);padding:24px 0 42px;color:var(--muted);font-size:12.8px;
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  }
+  .footer-links{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+
+  @media (max-width:900px){
+    .wrap{padding:0 16px}
+    .layout{grid-template-columns:1fr;padding:22px 0 52px;gap:0}
+    .toc{display:none}
+    .hero{padding:24px 20px}
+    .hero h1{font-size:24px}
+    section{padding:20px 18px}
+    .brand .sub{display:none}
+    .ghost-btn{padding:8px 12px;font-size:12.5px}
+    .lang-switch button{padding:8px 12px;font-size:12.5px}
+  }
+  @media print{
+    :root{--bg:#fff;--panel:#fff;--panel-alt:#f4f4f4;--ink:#111;--ink-2:#222;--muted:#444;--line:#ccc;--ember-deep:#7a3f10;--shadow:none}
+    .masthead,.toc,.print-hide,footer{display:none !important}
+    .layout{display:block;padding:0}
+    body{font-size:11pt;line-height:1.6}
+    section{break-inside:avoid;box-shadow:none;border:1px solid #ddd;margin-bottom:12px;padding:14px 16px}
+    .hero{background:#fff;color:#111;border:1px solid #ddd}
+    .hero .lede,.hero .meta span,.meta{color:#333}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="../">
+      <span class="spark" aria-hidden="true"></span>
+      <span>Cyberelax</span>
+      <span class="sub" id="brand-sub">服务条款</span>
+    </a>
+    <div class="tools">
+      <div class="lang-switch" role="group" aria-label="语言切换 / Language">
+        <button type="button" id="btn-zh" aria-pressed="true">简体中文</button>
+        <button type="button" id="btn-en" aria-pressed="false">English</button>
+      </div>
+      <button type="button" class="ghost-btn print-hide" id="printBtn">打印 / 存为 PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="layout">
+    <aside class="toc print-hide" aria-label="Contents">
+      <h2 id="toc-heading">目录</h2>
+      <nav id="toc-zh" class="is-active" aria-label="中文目录">
+        <a href="#zh-1">1. 授权范围</a>
+        <a href="#zh-2">2. 免费体验</a>
+        <a href="#zh-3">3. 一次性买断</a>
+        <a href="#zh-4">4. 恢复购买</a>
+        <a href="#zh-5">5. 退款与撤销</a>
+        <a href="#zh-6">6. 离线与网络边界</a>
+        <a href="#zh-7">7. 可接受使用</a>
+        <a href="#zh-8">8. 内容与受众</a>
+        <a href="#zh-9">9. 变更与终止</a>
+        <a href="#zh-10">10. 免责与责任限制</a>
+        <a href="#zh-11">11. 适用法律与争议解决</a>
+        <a href="#zh-12">12. 联系我们</a>
+      </nav>
+      <nav id="toc-en" aria-label="English contents">
+        <a href="#en-1">1. License Scope</a>
+        <a href="#en-2">2. Free Trial</a>
+        <a href="#en-3">3. One-Time Purchase</a>
+        <a href="#en-4">4. Restoring Purchases</a>
+        <a href="#en-5">5. Refunds and Revocations</a>
+        <a href="#en-6">6. Offline and Network</a>
+        <a href="#en-7">7. Acceptable Use</a>
+        <a href="#en-8">8. Audience and Age</a>
+        <a href="#en-9">9. Changes and Termination</a>
+        <a href="#en-10">10. Disclaimers &amp; Liability</a>
+        <a href="#en-11">11. Governing Law &amp; Disputes</a>
+        <a href="#en-12">12. Contact Us</a>
+      </nav>
+    </aside>
+
+    <main>
+      <!-- ============================ 中文 ============================ -->
+      <article id="article-zh" lang="zh-CN">
+        <div class="hero">
+          <p class="eyebrow">Terms of Use</p>
+          <h1>服务条款</h1>
+          <p class="lede">本条款约定你使用 Cyberelax 移动应用的授权范围、7 天免费体验、一次性永久买断（无自动续费）、退款与撤销边界，以及适用法律与争议解决方式。</p>
+          <div class="meta">
+            <span>版本 1.1</span>
+            <span>生效日期：2026 年 11 月 11 日</span>
+            <span>最近更新：2026 年 12 月 26 日</span>
+            <span>适用平台：iOS · Android</span>
+          </div>
+        </div>
+
+        <section id="zh-1">
+          <h2><span class="num">01</span>授权范围</h2>
+          <p>Cyberelax 授予你个人的、不可转让的、非独占的使用许可，用于在你自有设备上运行本应用。</p>
+          <p>一次性买断为<strong>永久、非消耗型</strong>权益，绑定购买时的商店账号（Google 或 Apple），不做跨商店互认，不默认开启家庭共享。</p>
+        </section>
+
+        <section id="zh-2">
+          <h2><span class="num">02</span>免费体验</h2>
+          <ul>
+            <li>首次进入开始连续 <strong>7 天</strong>免费体验（<code>604800</code> 秒，区间 <code>[start, end)</code>，<code>now == end</code> 即到期）。不按自然日午夜、不按使用次数计算。</li>
+            <li><strong>Android 与 iOS 统一</strong>：首次进入应用即在本地自动开始 7 天免费体验，无需点击领取、无需联网领取，也不涉及 0 元内购试用商品；体验期内可随时通过「设置 → 解锁与恢复」直达一次性买断或恢复购买。</li>
+            <li>到期<strong>不自动扣款、不自动购买</strong>，仅限制开启新的会话与夜色声景音频播放；已开始的会话可安全结束，不吞数据。历史查看、统计清除、设置、隐私政策与购买恢复入口在到期后仍保持可用。</li>
+            <li>本地试用记录保存在设备本地数据中，重装、清除应用数据或换机后不保证防重领，也不保证跨设备恢复试用进度；已购买的一次性永久买断权益可通过同商店账号的「恢复购买」找回。</li>
+          </ul>
+        </section>
+
+        <section id="zh-3">
+          <h2><span class="num">03</span>一次性买断（不是订阅）</h2>
+          <ul>
+            <li>解锁方式为<strong>用户主动发起的一次性非消耗型购买</strong>，价格以商店返回的本地化价格为唯一依据（基础价 <strong>US$1.99</strong>，其他币种按商店折算与税费展示）。</li>
+            <li><strong>不是订阅</strong>：没有续费周期、<strong>无自动续费</strong>、无周期性扣款、无试用期结束后的自动转正扣费。购买后不再产生任何后续费用。</li>
+            <li>买断覆盖当前版本的完整核心功能；后续新增的主题、云同步等未承诺内容不在本次买断范围，但<strong>不追溯收回</strong>已购买的永久权益。</li>
+          </ul>
+        </section>
+
+        <section id="zh-4">
+          <h2><span class="num">04</span>恢复购买</h2>
+          <ul>
+            <li>在应用内「设置 → 解锁与恢复」中可发起恢复购买；也可在同账号的新设备上通过同一入口恢复。</li>
+            <li>恢复读取的是商店侧真实持有的权益，只有验证到有效永久购买才显示恢复成功；没有可恢复订单、离线或商店不可用时会给出明确状态，不伪造成功。</li>
+            <li>跨商店（Android ↔ iOS）权益不互通。</li>
+          </ul>
+        </section>
+
+        <section id="zh-5">
+          <h2><span class="num">05</span>退款与撤销</h2>
+          <ul>
+            <li><strong>所有扣款、退款、撤销由 Google Play / App Store 执行</strong>，我们不经手支付信息，也无法代为退款。</li>
+            <li>应用不做服务端收据校验，退款与撤销依赖商店侧可见状态：在商店侧撤销可见后，本地权益会在下次启动、回到前台或手动恢复时对账更新。</li>
+            <li>退款但未撤销的订单（refund without revocation）在商店侧仍视为拥有，权益会保留到商店侧可见撤销为止。我们<strong>不承诺</strong>退款即时收回权益。</li>
+            <li>因商店下架导致无法重新下载时，重新获取能力以商店政策为准。</li>
+          </ul>
+        </section>
+
+        <section id="zh-6">
+          <h2><span class="num">06</span>离线与网络边界</h2>
+          <ul>
+            <li>本地记录、夜色声景与已解锁功能可离线使用。</li>
+            <li>购买、恢复购买、交易确认与退款对账需要联网，并与商店服务通信。</li>
+            <li>无网络时无法保证即时观察退款或商店账号切换，我们不作相反承诺。</li>
+          </ul>
+        </section>
+
+        <section id="zh-7">
+          <h2><span class="num">07</span>可接受使用</h2>
+          <ul>
+            <li>本应用为场景化放松交互，仅提供应用内数字功能授权，无第三方品牌展示、无广告。</li>
+            <li>不得用于规避商店支付、破解买断、伪造交易或再分发付费解锁。</li>
+            <li>如你启用可选的本地自定义场景图片功能，所选图片仅保存在设备本地应用私有目录中，不会上传至任何服务器；你应对所选图片依法享有合法权利或必要授权，不得使用侵犯他人权益的内容。</li>
+            <li><strong>非医疗用途</strong>：不构成诊断、治疗或任何疗效承诺。</li>
+          </ul>
+        </section>
+
+        <section id="zh-8">
+          <h2><span class="num">08</span>内容与受众</h2>
+          <p>本应用按<strong>成人受众</strong>定位，不面向未成年人，尤其不面向不满 <strong>14 周岁</strong>的儿童（或您所在司法辖区规定的最低法定数字同意年龄以下的未成年人）。</p>
+        </section>
+
+        <section id="zh-9">
+          <h2><span class="num">09</span>变更与终止</h2>
+          <ul>
+            <li>后续版本可能调整界面与体验，但<strong>不追溯收回</strong>已购买的永久权益。</li>
+            <li>若违反第 7 节，我们可终止许可；已支付的商店交易按商店退款政策处理。</li>
+          </ul>
+        </section>
+
+        <section id="zh-10">
+          <h2><span class="num">10</span>免责与责任限制</h2>
+          <p>在适用法律允许的范围内，本应用按「现状」提供。我们不承诺无中断、无错误，也不对因设备时间被修改、系统备份策略、商店账号切换导致的权益状态差异承担超出商店政策的责任。本条不排除依法不得排除的责任。</p>
+        </section>
+
+        <section id="zh-11">
+          <h2><span class="num">11</span>适用法律与争议解决</h2>
+          <div class="callout key">
+            <p><strong>适用法律：</strong>本条款的订立、效力、解释与履行适用中华人民共和国法律（不含冲突法规则）。本条不剥夺消费者依据其惯常居住地国家或地区强制性消费者保护法律所享有的法定权利。</p>
+            <p><strong>争议解决：</strong>因本条款或使用本应用引起的任何争议，双方应首先通过 <a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a> 友好协商解决；协商不成的，任一方可向运营者住所地（中国四川省成都市）有管辖权的人民法院提起诉讼（如适用强制性消费者保护法律另有规定的，从其规定）。</p>
+          </div>
+        </section>
+
+        <section id="zh-12">
+          <h2><span class="num">12</span>联系我们</h2>
+          <ul>
+            <li><strong>运营者</strong>：个人开发者（名称以各应用商店商品页公示的开发者 / 供应商名称及实名信息为准）</li>
+            <li><strong>支持与条款邮箱</strong>：<a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a></li>
+            <li><strong>通信地址</strong>：四川省成都市双流区元景路 99 号</li>
+            <li><strong>本条款公开地址</strong>：<code>https://ggaier.github.io/cyberelax-site/terms/</code></li>
+          </ul>
+          <div class="quick-links print-hide">
+            <a class="pill-link" href="../">Cyberelax 首页</a>
+            <a class="pill-link" href="../privacy-policy/">隐私权政策（v1.2）</a>
+            <a class="pill-link" href="../support/">支持与联系</a>
+            <a class="pill-link" href="../get/?src=web">获取 Cyberelax</a>
+          </div>
+          <p class="fine">本页不使用 Cookie，也不做访问统计。</p>
+        </section>
+      </article>
+
+      <!-- ============================ English ============================ -->
+      <article id="article-en" lang="en" hidden>
+        <div class="hero">
+          <p class="eyebrow">Terms of Use</p>
+          <h1>Terms of Use</h1>
+          <p class="lede">These terms govern your license to use the Cyberelax mobile app, the 7-day free trial, the one-time permanent unlock (no auto-renewal), refund and revocation boundaries, and governing law and dispute resolution.</p>
+          <div class="meta">
+            <span>Version 1.1</span>
+            <span>Effective: 11 November 2026</span>
+            <span>Last Updated: 26 December 2026</span>
+            <span>Platforms: iOS · Android</span>
+          </div>
+        </div>
+
+        <section id="en-1">
+          <h2><span class="num">01</span>License Scope</h2>
+          <p>Cyberelax grants you a personal, non-transferable, non-exclusive license to run the app on devices you own or control.</p>
+          <p>The one-time unlock is a <strong>permanent, non-consumable</strong> entitlement bound to the purchasing store account (Google or Apple). Cross-store recognition is not offered, and family sharing is not enabled by default.</p>
+        </section>
+
+        <section id="en-2">
+          <h2><span class="num">02</span>Free Trial</h2>
+          <ul>
+            <li>A continuous <strong>7-day</strong> free trial starts on first launch (<code>604800</code> seconds, interval <code>[start, end)</code>, expiring when <code>now == end</code>). It is not calculated by calendar midnight or by session count.</li>
+            <li><strong>Unified across Android and iOS</strong>: on both platforms, the 7-day trial starts locally on first launch with nothing to claim, no network needed, and no zero-price in-app trial product. During the trial, you may proceed directly to the one-time purchase or restore an existing purchase via Settings → Unlock &amp; Restore.</li>
+            <li>Expiry <strong>never triggers an automatic charge or purchase</strong>. It restricts only starting new sessions and Night Soundscape audio playback; an active session can finish safely without losing data. History viewing, clearing statistics, settings, the privacy policy, and restore-purchase access remain available after expiry.</li>
+            <li>Local trial records live inside device app storage. Reinstalling, clearing app data, or switching devices does not guarantee preventing re-use or carrying trial progress across devices; a completed lifetime unlock can be recovered anytime via Restore Purchases on the same store account.</li>
+          </ul>
+        </section>
+
+        <section id="en-3">
+          <h2><span class="num">03</span>One-Time Purchase (Not a Subscription)</h2>
+          <ul>
+            <li>Unlocking is a <strong>user-initiated one-time non-consumable purchase</strong>. The localized price returned by the app store is authoritative (base price <strong>US$1.99</strong>; other currencies are converted by the store with applicable taxes).</li>
+            <li><strong>Not a subscription</strong>: there is no billing cycle, <strong>no auto-renewal</strong>, no recurring charges, and no automatic conversion charge after the trial ends. No further fees apply after purchase.</li>
+            <li>The purchase covers full core functionality of the current version. Unpromised future additions such as new themes or cloud sync are not guaranteed as part of this unlock, while already-purchased permanent access will never be retroactively revoked.</li>
+          </ul>
+        </section>
+
+        <section id="en-4">
+          <h2><span class="num">04</span>Restoring Purchases</h2>
+          <ul>
+            <li>You may restore purchases in-app via Settings → Unlock &amp; Restore, including on a new device signed in with the same store account.</li>
+            <li>Restore reads actual entitlements held on the store side and reports success only when a valid permanent purchase is verified. When no eligible order exists, or when offline or the store is unavailable, a clear status is shown without fabricating success.</li>
+            <li>Entitlements do not transfer across stores (Android ↔ iOS).</li>
+          </ul>
+        </section>
+
+        <section id="en-5">
+          <h2><span class="num">05</span>Refunds and Revocations</h2>
+          <ul>
+            <li><strong>All charges, refunds, and revocations are executed by Google Play / App Store.</strong> We never handle payment details and cannot issue refunds on your behalf.</li>
+            <li>The app performs no server-side receipt validation. Refunds and revocations rely on store-visible status and reconcile locally on the next launch, foreground resume, or manual restore.</li>
+            <li>A refund without revocation is still treated as owned on the store side, so access remains until revocation becomes visible from the store. We <strong>do not promise</strong> immediate access removal upon refund.</li>
+            <li>If the app is removed from a store, redownload availability is governed by that store's policy.</li>
+          </ul>
+        </section>
+
+        <section id="en-6">
+          <h2><span class="num">06</span>Offline and Network Boundaries</h2>
+          <ul>
+            <li>Local records, Night Soundscape, and unlocked features work offline.</li>
+            <li>Purchasing, restoring purchases, transaction confirmation, and refund reconciliation require an internet connection to communicate with store services.</li>
+            <li>Without network access, prompt visibility of refunds or store-account switches cannot be guaranteed, and we make no contrary promise.</li>
+          </ul>
+        </section>
+
+        <section id="en-7">
+          <h2><span class="num">07</span>Acceptable Use</h2>
+          <ul>
+            <li>The app provides interactive relaxation scenes and in-app digital functionality only, with no third-party brand placements and no advertising.</li>
+            <li>You may not circumvent store billing, crack the purchase unlock, forge transactions, or redistribute paid unlocks.</li>
+            <li>If you use the optional local custom scene image feature, selected images are stored strictly on-device inside the app's private directory and are never uploaded to any server. You are responsible for holding lawful rights or necessary permissions for any image you select and must not use content that infringes third-party rights.</li>
+            <li><strong>Not for medical use</strong>: the app does not constitute diagnosis, therapy, or any health or efficacy promise.</li>
+          </ul>
+        </section>
+
+        <section id="en-8">
+          <h2><span class="num">08</span>Audience and Age</h2>
+          <p>The app is positioned for an <strong>adult audience</strong>, is not directed at minors, and in particular is not directed at children under <strong>14</strong> (or the applicable minimum statutory age of digital consent in your jurisdiction).</p>
+        </section>
+
+        <section id="en-9">
+          <h2><span class="num">09</span>Changes and Termination</h2>
+          <ul>
+            <li>Future updates may adjust interface and experience, without retroactively revoking already-purchased permanent entitlements.</li>
+            <li>If you breach Section 7, we may terminate your license; completed store transactions remain subject to the relevant store's refund policy.</li>
+          </ul>
+        </section>
+
+        <section id="en-10">
+          <h2><span class="num">10</span>Disclaimers and Limitation of Liability</h2>
+          <p>To the maximum extent permitted by applicable law, the app is provided “as is”. We do not warrant uninterrupted or error-free operation, nor accept liability beyond store policies for entitlement discrepancies caused by device clock changes, OS backup policies, or store-account switching. Nothing in this section excludes liability that cannot be excluded under applicable law.</p>
+        </section>
+
+        <section id="en-11">
+          <h2><span class="num">11</span>Governing Law and Dispute Resolution</h2>
+          <div class="callout key">
+            <p><strong>Governing Law:</strong> These Terms are governed by and construed in accordance with the laws of the People's Republic of China (excluding conflict-of-law rules). Nothing in this section deprives consumers of mandatory consumer-protection rights provided by the laws of their country or region of habitual residence.</p>
+            <p><strong>Dispute Resolution:</strong> Any dispute arising out of or relating to these Terms or your use of Cyberelax shall first be resolved through good-faith negotiation via <a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a>. If negotiation fails, either party may submit the dispute to the competent people's court at the operator's domicile in Chengdu, Sichuan, People's Republic of China, except where mandatory consumer-protection laws in your jurisdiction provide otherwise.</p>
+          </div>
+        </section>
+
+        <section id="en-12">
+          <h2><span class="num">12</span>Contact Us</h2>
+          <ul>
+            <li><strong>Operator</strong>: individual developer (developer / seller name as displayed on the respective app store listing)</li>
+            <li><strong>Support &amp; terms email</strong>: <a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a></li>
+            <li><strong>Postal address</strong>: No. 99 Yuanjing Road, Shuangliu District, Chengdu, Sichuan, P.R. China</li>
+            <li><strong>Public URL</strong>: <code>https://ggaier.github.io/cyberelax-site/terms/</code></li>
+          </ul>
+          <div class="quick-links print-hide">
+            <a class="pill-link" href="../">Cyberelax Home</a>
+            <a class="pill-link" href="../privacy-policy/">Privacy Policy (v1.2)</a>
+            <a class="pill-link" href="../support/">Support &amp; Contact</a>
+            <a class="pill-link" href="../get/?src=web">Download Cyberelax</a>
+          </div>
+          <p class="fine">This page sets no cookies and runs no analytics.</p>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <span>© 2026 Cyberelax · Terms of Use v1.1 · Updated 26 December 2026</span>
+    <span class="footer-links">
+      <a href="../">Home / 首页</a>
+      <a href="../get/?src=web">Download / 获取应用</a>
+      <a href="../privacy-policy/">Privacy Policy / 隐私权政策</a>
+      <a href="../support/">Support / 支持与联系</a>
+      <a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var btnZh = document.getElementById('btn-zh');
+  var btnEn = document.getElementById('btn-en');
+  var artZh = document.getElementById('article-zh');
+  var artEn = document.getElementById('article-en');
+  var tocZh = document.getElementById('toc-zh');
+  var tocEn = document.getElementById('toc-en');
+  var tocHeading = document.getElementById('toc-heading');
+  var brandSub = document.getElementById('brand-sub');
+  var printBtn = document.getElementById('printBtn');
+  var storageKey = 'cyberelax_terms_lang';
+
+  function apply(lang, persist) {
+    var isEn = lang === 'en';
+    document.documentElement.lang = isEn ? 'en' : 'zh-CN';
+    document.title = isEn ? 'Terms of Use · Cyberelax' : '服务条款 · Cyberelax';
+    brandSub.textContent = isEn ? 'Terms of Use' : '服务条款';
+    tocHeading.textContent = isEn ? 'Contents' : '目录';
+    printBtn.textContent = isEn ? 'Print / Save PDF' : '打印 / 存为 PDF';
+    artZh.hidden = isEn;
+    artEn.hidden = !isEn;
+    tocZh.classList.toggle('is-active', !isEn);
+    tocEn.classList.toggle('is-active', isEn);
+    btnZh.setAttribute('aria-pressed', String(!isEn));
+    btnEn.setAttribute('aria-pressed', String(isEn));
+    if (persist) {
+      try { localStorage.setItem(storageKey, isEn ? 'en' : 'zh'); } catch (e) {}
+    }
+  }
+
+  btnZh.addEventListener('click', function () {
+    apply('zh', true);
+  });
+  btnEn.addEventListener('click', function () {
+    apply('en', true);
+  });
+  printBtn.addEventListener('click', function () {
+    window.print();
+  });
+
+  window.addEventListener('hashchange', function () {
+    var h = (window.location.hash || '').toLowerCase();
+    if (h === '#en' || h.indexOf('#en-') === 0) {
+      apply('en', true);
+    } else if (h === '#zh' || h.indexOf('#zh-') === 0) {
+      apply('zh', true);
+    }
+  });
+
+  var params = new URLSearchParams(window.location.search);
+  var queryLang = (params.get('lang') || '').toLowerCase();
+  var savedLang = null;
+  try { savedLang = localStorage.getItem(storageKey); } catch (e) {}
+  var hash = (window.location.hash || '').toLowerCase();
+  var navLang = (navigator.language || '').toLowerCase();
+
+  if (queryLang === 'en' || queryLang === 'zh') {
+    apply(queryLang, true);
+  } else if (savedLang === 'en' || savedLang === 'zh') {
+    apply(savedLang, false);
+  } else if (hash === '#en' || hash.indexOf('#en-') === 0) {
+    apply('en', false);
+  } else if (hash === '#zh' || hash.indexOf('#zh-') === 0) {
+    apply('zh', false);
+  } else if (navLang.indexOf('zh') === 0) {
+    apply('zh', false);
+  } else {
+    apply('en', false);
+  }
+})();
+</script>
+</body>
+</html>

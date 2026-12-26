@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cyberelax 隐私权政策：会话记录与偏好仅保存在本机，无账号、无广告与统计分析 SDK；购买与恢复购买经 Google Play / App Store 商店通道完成。适用于 iOS、Android 及国内应用商店版本。">
+<meta name="color-scheme" content="light dark">
+<title>隐私权政策 · Cyberelax</title>
+<style>
+  :root{
+    --bg:#f5f7f8;
+    --panel:#ffffff;
+    --panel-alt:#f0f3f5;
+    --ink:#1b2227;
+    --ink-2:#3f4c55;
+    --muted:#68757e;
+    --line:#e1e6e9;
+    --line-strong:#cbd4d9;
+    --ember:#f5a45a;
+    --ember-deep:#96501a;
+    --ember-soft:#fff4e8;
+    --warn-line:#e9c9a1;
+    --head:#0f1214;
+    --head-ink:#eaeaea;
+    --shadow:0 1px 2px rgba(16,24,30,.04), 0 8px 28px rgba(16,24,30,.05);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1214;
+      --panel:#171b1e;
+      --panel-alt:#1f2529;
+      --ink:#eaeaea;
+      --ink-2:#c3ccd3;
+      --muted:#8a949d;
+      --line:#2a333a;
+      --line-strong:#3a464e;
+      --ember:#f5a45a;
+      --ember-deep:#f5a45a;
+      --ember-soft:#2b2118;
+      --warn-line:#6a4a28;
+      --head:#171b1e;
+      --head-ink:#eaeaea;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15.5px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  a{color:var(--ember-deep);text-decoration:underline;text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+
+  /* masthead */
+  .masthead{background:var(--head);color:var(--head-ink);border-bottom:1px solid var(--line)}
+  .masthead-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:.02em;font-size:16px}
+  .brand .spark{width:11px;height:11px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 5px rgba(245,164,90,.16),0 0 18px rgba(245,164,90,.55)}
+  .brand .sub{font-weight:400;color:#8a949d;font-size:12.5px;margin-left:4px}
+  .tools{display:flex;align-items:center;gap:10px}
+  .lang-switch{display:inline-flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px}
+  .lang-switch button,.ghost-btn{
+    font:inherit;font-size:13px;line-height:1;cursor:pointer;border:0;border-radius:999px;
+    padding:9px 15px;color:#c3ccd3;background:transparent;transition:.18s ease;
+  }
+  .lang-switch button[aria-pressed="true"]{background:var(--ember);color:#171b1e;font-weight:650}
+  .ghost-btn{border:1px solid rgba(255,255,255,.18)}
+  .ghost-btn:hover{color:#fff;border-color:var(--ember)}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+
+  /* layout */
+  .layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:36px;padding:38px 0 72px}
+  .toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding-right:6px}
+  .toc h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:700}
+  .toc nav{display:none}
+  .toc nav.is-active{display:block}
+  .toc a{display:block;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.5;padding:6px 0 6px 12px;border-left:2px solid var(--line)}
+  .toc a:hover{color:var(--ember-deep);border-left-color:var(--ember)}
+  main{min-width:0}
+
+  /* hero */
+  .hero{
+    background:var(--head);color:var(--head-ink);border-radius:var(--radius);
+    padding:34px 36px 30px;margin-bottom:24px;position:relative;overflow:hidden;
+  }
+  .hero:after{content:"";position:absolute;right:-90px;top:-110px;width:290px;height:290px;border-radius:50%;
+    background:radial-gradient(circle,rgba(245,164,90,.22),rgba(245,164,90,0) 68%);pointer-events:none}
+  .eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember);font-weight:700;margin:0 0 12px}
+  .hero h1{font-size:31px;line-height:1.3;margin:0 0 8px;font-weight:680;letter-spacing:.01em}
+  .hero .lede{color:#aab4bb;font-size:14.5px;margin:0 0 22px;max-width:60ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+  .meta span{font-size:12px;color:#c3ccd3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 11px}
+
+  /* content blocks */
+  article{display:block}
+  article[hidden]{display:none}
+  section{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 30px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:24px;
+  }
+  section h2{font-size:19px;line-height:1.45;margin:0 0 4px;font-weight:660;letter-spacing:.01em}
+  section h2 .num{color:var(--ember-deep);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:700}
+  section h3{font-size:15.5px;margin:24px 0 8px;font-weight:650}
+  section p{margin:12px 0;color:var(--ink-2)}
+  section ul,section ol{margin:12px 0;padding-left:22px;color:var(--ink-2)}
+  section li{margin:6px 0}
+  strong{color:var(--ink);font-weight:650}
+  .fine{font-size:13.5px;color:var(--muted)}
+  .fill{background:var(--ember-soft);color:var(--ember-deep);border-bottom:1px dashed var(--ember-deep);padding:0 4px;border-radius:3px;font-weight:600}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12.5px;background:var(--panel-alt);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink-2);word-break:break-word}
+
+  .callout{border-radius:10px;padding:16px 18px;margin:18px 0;font-size:14.5px;line-height:1.75}
+  .callout p{margin:6px 0}
+  .callout .title{font-weight:680;color:var(--ink);display:block;margin-bottom:4px}
+  .key{background:var(--panel-alt);border:1px solid var(--line);border-left:3px solid var(--ember)}
+  .key p,.key li{color:var(--ink-2)}
+  .warn{background:var(--ember-soft);border:1px solid var(--warn-line)}
+  .warn p{color:var(--ink-2)}
+  .note{background:var(--panel-alt);border:1px solid var(--line)}
+  .note p{color:var(--muted);font-size:13.8px}
+
+  .table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;min-width:620px;font-size:13.5px;line-height:1.65}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+  th{background:var(--panel-alt);color:var(--ink);font-weight:650;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td:first-child{color:var(--ink);font-weight:600}
+  .nowrap{white-space:nowrap}
+  .no{color:var(--ember-deep);font-weight:650}
+  .yes{font-weight:650}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .grid-2 .cell{background:var(--panel-alt);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .grid-2 .cell b{display:block;font-size:14px;margin-bottom:4px;color:var(--ink)}
+  .grid-2 .cell span{font-size:13.3px;color:var(--muted);line-height:1.65}
+
+  footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:12.8px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;padding:24px 0 56px;gap:0}
+    .toc{display:none}
+    .hero{padding:26px 22px}
+    .hero h1{font-size:25px}
+    section{padding:22px 20px}
+    .grid-2{grid-template-columns:1fr}
+    .brand .sub{display:none}
+  }
+  @media print{
+    :root{--bg:#fff;--panel:#fff;--panel-alt:#f4f4f4;--ink:#111;--ink-2:#222;--muted:#444;--line:#ccc;--ember-deep:#7a3f10;--shadow:none}
+    .masthead,.toc,.print-hide,footer{display:none !important}
+    .layout{display:block;padding:0}
+    body{font-size:11pt;line-height:1.6}
+    section{break-inside:avoid;box-shadow:none;border:1px solid #ddd;margin-bottom:12px;padding:14px 16px}
+    .hero{background:#fff;color:#111;border:1px solid #ddd}
+    .hero .lede,.hero .meta span,.meta{color:#333}
+    .table-wrap{overflow:visible}
+    table{min-width:0;font-size:9pt}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="brand">
+      <span class="spark" aria-hidden="true"></span>
+      Cyberelax <span class="sub">隐私与数据说明</span>
+    </div>
+    <div class="tools">
+      <div class="lang-switch" role="group" aria-label="语言切换 / Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <button type="button" class="ghost-btn print-hide" id="printBtn">打印 / 存为 PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="layout">
+    <aside class="toc print-hide">
+      <h2>目录 / Contents</h2>
+      <nav data-nav="zh" class="is-active" aria-label="中文目录">
+        <a href="#zh-1">1. 我们是谁与适用范围</a>
+        <a href="#zh-2">2. 三条独立的数据路径</a>
+        <a href="#zh-3">3. 我们处理的信息</a>
+        <a href="#zh-4">4. 系统权限</a>
+        <a href="#zh-5">5. 第三方 SDK 与共享</a>
+        <a href="#zh-6">6. 存储、安全与保留</a>
+        <a href="#zh-7">7. 系统备份边界</a>
+        <a href="#zh-8">8. 免费体验、购买与联网</a>
+        <a href="#zh-9">9. 我们不承诺的事</a>
+        <a href="#zh-10">10. 你的权利</a>
+        <a href="#zh-11">11. 未成年人</a>
+        <a href="#zh-12">12. 政策更新</a>
+        <a href="#zh-13">13. 联系我们</a>
+        <a href="#zh-a">附录 A · 信息清单</a>
+        <a href="#zh-b">附录 B · 第三方共享清单</a>
+      </nav>
+      <nav data-nav="en" aria-label="English contents">
+        <a href="#en-1">1. Who We Are and Scope</a>
+        <a href="#en-2">2. Three Independent Data Paths</a>
+        <a href="#en-3">3. Information We Process</a>
+        <a href="#en-4">4. Device Permissions</a>
+        <a href="#en-5">5. SDKs and Sharing</a>
+        <a href="#en-6">6. Storage, Security and Retention</a>
+        <a href="#en-7">7. OS Backup Boundary</a>
+        <a href="#en-8">8. Trial, Purchase and Network</a>
+        <a href="#en-9">9. What We Do Not Promise</a>
+        <a href="#en-10">10. Your Rights</a>
+        <a href="#en-11">11. Minors</a>
+        <a href="#en-12">12. Changes</a>
+        <a href="#en-13">13. Contact</a>
+        <a href="#en-a">Appendix A · Data Inventory</a>
+        <a href="#en-b">Appendix B · Third-Party Sharing</a>
+      </nav>
+    </aside>
+
+    <main>
+      <!-- ============================ 中文 ============================ -->
+      <article data-panel="zh" lang="zh-CN">
+        <div class="hero">
+          <p class="eyebrow">Privacy Policy</p>
+          <h1>隐私权政策</h1>
+          <p class="lede">Cyberelax 是一款本地优先、离线可用的场景化放松应用。会话记录与偏好只保存在你的设备上；购买与恢复购买由应用商店的计费通道完成。本政策逐项说明这些边界。</p>
+          <div class="meta">
+            <span>版本 1.2</span>
+            <span>生效日期：2026 年 11 月 11 日</span>
+            <span>最近更新：2026 年 12 月 25 日</span>
+            <span>适用平台：iOS / Android</span>
+          </div>
+        </div>
+
+        <section id="zh-1">
+          <h2><span class="num">01</span>我们是谁与适用范围</h2>
+          <p>本应用由<strong>个人开发者</strong>独立开发并运营（下称「我们」）。运营者主体为自然人，其名称以各应用商店商品页公示的开发者／供应商（Seller）名称及实名信息为准。联系邮箱：<a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a>；通信地址：四川省成都市双流区元景路 99 号。</p>
+          <p>本政策适用于我们发布的 <strong>Cyberelax</strong> 移动应用（iOS、Android，以及在中国大陆各应用商店分发的版本），说明你在使用本应用时产生的信息如何被处理。本页即本政策的公开地址。</p>
+          <p>本政策<strong>不适用于</strong>应用商店（Apple App Store、Google Play 及国内应用商店）、操作系统厂商，以及你自行启用的系统备份服务。它们在应用下载、更新、支付、退款、崩溃诊断与设备备份等场景中作为独立的数据处理者，按各自的隐私政策处理信息，我们无法访问或控制这些处理。</p>
+          <p>本页由第三方静态托管服务提供访问。访问网页时，托管服务可能按其自身规则记录完成内容投递与安全防护所必需的网络日志（例如 IP 地址、浏览器标识、访问时间）。这些日志不是本应用产生的数据，我们不会将其与你在应用内的记录相关联，也不会用于画像或广告。</p>
+        </section>
+
+        <section id="zh-2">
+          <h2><span class="num">02</span>三条独立的数据路径</h2>
+          <p>本应用涉及三类数据处理，边界互不相同：</p>
+          <ol>
+            <li><strong>本地记录</strong>：会话历史、进行中快照、偏好设置、夜色声景混音与自定义预设、已清除记录标识、试用与购买权益账本，以及你主动选择的自定义场景图片（如启用），全部写入操作系统分配的应用私有目录，<strong>不上传</strong>给我们或第三方服务器。</li>
+            <li><strong>系统备份</strong>：iOS 的 iCloud／Finder 加密备份、Android 的 Google One 或厂商整机云备份，可能把应用私有目录一并纳入备份镜像。这是你自行开启的系统服务，我们收不到这些数据。</li>
+            <li><strong>商店交易联网</strong>：购买、恢复购买、交易确认与退款对账，由 Google Play Billing 与 Apple StoreKit 与各自商店服务通信，<strong>必然联网</strong>。我们不运营接收这些数据的服务器。</li>
+          </ol>
+          <p>其中本地记录由本应用控制；系统备份与商店交易由你选择的系统服务与商店平台控制。以下各节分别说明三类数据的字段、权限与删除方式。</p>
+        </section>
+
+        <section id="zh-3">
+          <h2><span class="num">03</span>我们处理的信息</h2>
+          <p>本应用不使用账号体系，也不会主动向你索取可识别个人身份的信息。下列信息均由应用在本地生成，用于实现功能，<strong>不会离开你的设备</strong>（第 8 节所述的商店交易数据除外，它由商店 SDK 产生）。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>类别</th><th>具体字段</th><th>处理目的</th><th>存放 / 是否上传</th><th>保留与删除</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>会话历史记录</td>
+                  <td>会话 ID、开始与结束时间（UTC）、前台时长、后台暂停时长、有效操作次数、完成或中止状态、结束方式（完成／提前结束／主动放弃）</td>
+                  <td>在「统计」页呈现历史与汇总数据</td>
+                  <td>应用私有目录 <code>session_envelope.json</code>；<span class="no">不上传</span></td>
+                  <td>直到你清除数据或卸载应用</td>
+                </tr>
+                <tr>
+                  <td>单次操作明细</td>
+                  <td>每次操作的开始与结束时间（UTC，微秒精度）、该次持续时长、结束原因（完成／提前结束／取消／放弃／中断）</td>
+                  <td>支撑操作计数与会话恢复时的一致校验</td>
+                  <td>同上；<span class="no">不上传</span></td>
+                  <td>随所属会话记录一并清除</td>
+                </tr>
+                <tr>
+                  <td>进行中会话快照</td>
+                  <td>活动会话 ID、当前进度、时间锚点、已完成次数、当前操作区间、场景状态</td>
+                  <td>切后台、来电或进程重启后按真实经过时间恢复现场</td>
+                  <td>同上；<span class="no">不上传</span></td>
+                  <td>会话结算后置空</td>
+                </tr>
+                <tr>
+                  <td>偏好设置</td>
+                  <td>音效开关、音效音量、触觉反馈开关、界面语言与场景外观选项</td>
+                  <td>记住你的界面与反馈设置</td>
+                  <td>同上；<span class="no">不上传</span></td>
+                  <td>直到你卸载应用</td>
+                </tr>
+                <tr>
+                  <td>自定义场景图片（可选）</td>
+                  <td>仅你主动通过系统照片选择器挑出的单张图片，经本地裁剪生成 PNG 副本（不读取相册列表与 EXIF 定位信息）</td>
+                  <td>自定义场景视觉外观</td>
+                  <td>应用私有目录 <code>custom_skins/</code>；<span class="no">不上传</span></td>
+                  <td>直到你在应用内恢复默认或卸载应用</td>
+                </tr>
+                <tr>
+                  <td>夜色声景混音与预设</td>
+                  <td>最近一次混音的启停音轨与各轨音量、主音量、律动模式、自定义预设（预设 ID、名称、音轨音量、创建与更新时间 UTC）、上次睡眠定时时长；Android 侧另以应用私有偏好仅记录一次「已拒绝通知权限」状态以避免重复弹窗</td>
+                  <td>记住你的夜色声景混音、自定义预设与定时设置，并在拒绝通知权限后避免重复打扰</td>
+                  <td>应用私有目录独立文件 <code>ambient_state.json</code>（写入临时文件 <code>ambient_state.json.tmp</code> 原子替换，异常损坏时隔离为 <code>ambient_state.json.corrupt</code>）；<span class="no">不上传</span></td>
+                  <td>直到你在应用内删除自定义预设或卸载应用（「清除统计」不会删除声景混音与预设）</td>
+                </tr>
+                <tr>
+                  <td>已清除记录标识</td>
+                  <td>仅会话 ID 字符串（不含时间、时长、次数），含本地 ID 分配命名空间与自增序号</td>
+                  <td>防止已删除记录被在途写入或恢复流程误复活</td>
+                  <td>应用私有目录 <code>session_envelope.json</code>；<span class="no">不上传</span></td>
+                  <td>直到你卸载应用</td>
+                </tr>
+                <tr>
+                  <td>试用与购买权益</td>
+                  <td>试用起止时间（UTC）、试用来源（本地首次进入；兼容读取历史 Apple 零价试用账本）、商品标识、商店交易标识或 purchaseToken、不透明的商店账号归属标识、验证与撤销状态、事件序号与事件时间戳</td>
+                  <td>判断功能可用范围、支持恢复购买与退款对账</td>
+                  <td>独立文件 <code>entitlement_ledger.json</code>；试用时间与账本<span class="no">不上传</span>，交易标识由商店 SDK 在设备侧产生</td>
+                  <td>与本地账本一致；「清除统计」不会删除合法的购买或试用记录</td>
+                </tr>
+                <tr>
+                  <td>应用版本信息</td>
+                  <td>本机安装包的版本号与构建号</td>
+                  <td>在「设置—关于」中显示版本</td>
+                  <td>仅运行时读取，不持久化；<span class="no">不上传</span></td>
+                  <td>不留存</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>我们明确不收集的信息</h3>
+          <p>姓名、昵称、手机号、电子邮箱、账号与密码、身份证件号码、通讯录、短信、通话记录、完整相册列表或媒体元数据（EXIF／定位）、摄像头画面、录音、精确或粗略地理位置、蓝牙与附近设备、剪贴板内容、日历、广告标识符、IMEI／MEID／MAC 等设备标识符、IP 地址、生物识别信息、健康或医疗数据、情绪评分、浏览与搜索历史，以及用于跨应用追踪的设备指纹。</p>
+          <p>我们也不读取设备公共共享目录中的文件，不向相册、下载目录或外部存储写入你的数据。上述会话 ID 与交易标识仅用于标识本地记录与权益，不与真实身份关联，不用于跨应用追踪。</p>
+          <p>我们<strong>没有账号体系</strong>：不需要注册、登录或绑定任何第三方身份。因此也不存在「账号注销」流程——没有账号可注销。</p>
+        </section>
+
+        <section id="zh-4">
+          <h2><span class="num">04</span>系统权限</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>权限 / 能力</th><th>现状</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>相机、麦克风、录音</td><td class="no">不申请</td><td>音频为应用自带的本地资源（<code>.ogg</code> (Opus)、<code>.wav</code> 及 <code>.flac</code> 文件），仅在设备本地播放，不采集环境声音，也不拍摄图像</td></tr>
+                <tr><td>位置、蓝牙、通讯录、短信、电话、日历</td><td class="no">不申请</td><td>功能不依赖这些能力</td></tr>
+                <tr><td>远程／营销推送通知</td><td class="no">不使用</td><td>不含推送 SDK，绝不发送营销、推广或远程推送通知</td></tr>
+                <tr><td>媒体播放控制通知（Android 13+ <code>POST_NOTIFICATIONS</code>）</td><td class="yes">按需申请，可选可拒</td><td>仅在你主动启动夜色声景音频播放时请求一次，仅用于在通知栏与锁屏展示媒体播放控制；绝不用于营销、推广或远程推送；拒绝不影响音频正常播放，且随时可在系统设置中更改</td></tr>
+                <tr><td>前台媒体播放与休眠锁（Android <code>FOREGROUND_SERVICE</code>、<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>、<code>WAKE_LOCK</code>；iOS 音频播放能力）</td><td class="yes">仅用户主动播放时使用</td><td>仅在你主动播放夜色声景音频期间使用，用于在锁屏或切换至其他应用时保持持续音频播放；暂停、停止或睡眠定时结束后即停止，不进行任何后台数据采集、追踪或遥测</td></tr>
+                <tr><td>读取／写入公共外部存储与完整相册权限</td><td class="no">不申请</td><td>数据仅写入操作系统分配的应用私有沙盒目录，不申请广域存储或完整相册权限</td></tr>
+                <tr><td>系统单图照片选择（Photo Picker／PHPicker）</td><td class="yes">按需触发，不需相册权限</td><td>仅在你主动点击自定义场景图片时调起系统照片选择器读取单张所选图片，仅在本地保存裁剪副本</td></tr>
+                <tr><td>触觉反馈（Android <code>VIBRATE</code>）</td><td class="yes">已声明（Android）／系统触觉接口（iOS）</td><td>Android 声明 <code>android.permission.VIBRATE</code>，iOS 调用系统标准触觉接口，用于呈现关键操作与交互节奏的短振动；可在「设置」中关闭</td></tr>
+                <tr><td>网络访问（Android <code>INTERNET</code>）</td><td class="no">发布包不声明</td><td>正式发布构建的主清单未声明该权限；仅 debug／profile 开发变体声明，用于 Flutter 热重载与断点调试，不随商店包分发。iOS 未配置网络访问例外</td></tr>
+                <tr><td>Google Play 计费（<code>com.android.vending.BILLING</code>）</td><td class="yes">已声明</td><td>由 Billing 客户端提供，用于向 Play 商店服务查询商品、发起购买、确认交易与恢复购买。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>网络访问：</strong>购买与恢复购买的流量经商店服务完成，应用自身不直连开发者服务器。正式发布包未声明 <code>INTERNET</code> 权限，因此当前版本没有向我们的服务器上传数据的通道。</p>
+        </section>
+
+        <section id="zh-5">
+          <h2><span class="num">05</span>第三方 SDK、共享与对外提供</h2>
+          <p>本应用<strong>不含</strong>广告、统计分析、崩溃上报、归因、远程推送、地图、社交登录、云同步或 AI 服务 SDK，也没有第三方画像代码。</p>
+          <p>本应用<strong>包含商店计费 SDK</strong>：Android 侧为 Google Play Billing（<code>com.android.billingclient</code>），iOS 侧为 StoreKit（经 <code>in_app_purchase</code> 插件接入）。用途仅限查询商品、发起购买、确认交易、恢复购买与退款对账。</p>
+          <p>运行时依赖均为功能型开源库：Flutter SDK、<code>path</code>、<code>http</code>、<code>flutter_soloud</code>、<code>audio_service</code>、<code>audio_session</code>、<code>package_info_plus</code>、<code>url_launcher</code>、<code>in_app_purchase</code>、<code>image_picker</code>；<code>flutter_lints</code> 与 <code>integration_test</code> 仅在开发测试期使用。完整许可信息可在应用内「设置—开源许可」查看。</p>
+          <p>我们<strong>不共享、不出售、不出租</strong>应用内数据；应用自身不向第三方提供、委托处理或公开披露你的应用内数据。商店计费通道（Google Play Billing／Apple StoreKit）为完成购买、确认交易、恢复购买与退款对账而与各自商店服务交换交易标识——这不是我们把数据提供给第三方，而是商店 SDK 与其平台之间的处理。逐项见附录 B。</p>
+        </section>
+
+        <section id="zh-6">
+          <h2><span class="num">06</span>存储位置、安全与保留</h2>
+          <div class="grid-2">
+            <div class="cell"><b>Android</b><span>应用私有文件目录（<code>Context.getFilesDir()</code>）内的沙盒路径</span></div>
+            <div class="cell"><b>iOS</b><span>应用沙盒的 Application Support 目录</span></div>
+          </div>
+          <p>数据以版本化 JSON 文件（<code>session_envelope.json</code>、<code>ambient_state.json</code>、<code>entitlement_ledger.json</code>）保存，写入时先落临时文件（<code>.tmp</code>）再原子替换，降低写入中断导致损坏的风险；当声景配置文件异常损坏时，会在本地隔离保留为 <code>ambient_state.json.corrupt</code> 并回退至安全默认配置。我们不向公共共享路径、相册或下载目录写入你的数据。</p>
+          <div class="callout note">
+            <p><strong>存储安全：</strong>本地数据安全依赖操作系统应用沙盒隔离以及你设备自身的锁屏、系统加密与系统更新。本应用<strong>未对本地文件实施额外的应用层加密</strong>，我们不宣称「本地数据已加密存储」。</p>
+          </div>
+          <p><strong>保留期限：</strong>数据只在设备本地保留，直到你主动删除或卸载应用。我们没有服务器，因此不存在服务器端留存期限。卸载时操作系统通常会一并删除应用私有数据，但你此前生成的系统备份镜像由对应系统服务按其规则管理。</p>
+          <p><strong>「清除数据」的范围：</strong>在「统计」页二次确认后，该操作清空历史会话详情，但<strong>保留</strong>进行中的会话、偏好设置、夜色声景混音与自定义预设（<code>ambient_state.json</code>）、购买／试用权益账本，以及仅含 ID 的已清除记录标识。它不是「抹掉全部应用数据」；如需彻底删除，请在清除后卸载应用，并自行管理相关系统备份。</p>
+        </section>
+
+        <section id="zh-7">
+          <h2><span class="num">07</span>系统备份边界</h2>
+          <p>「本地优先」是指应用自身不提供云同步、不向开发者或第三方服务器传输数据；<strong>不承诺</strong>数据绝不进入你本人开启的系统级整机备份。</p>
+          <p>若你开启 iCloud、Finder 加密备份、Google One 或厂商整机云备份，历史统计可能随备份镜像被还原到新设备。是否涉及数据出境取决于你所选的备份服务与账号所在区域，我们既无法访问也不控制该过程。</p>
+          <p>这类备份由你自主选择，可在系统设置中关闭，与本应用的数据处理相互独立。</p>
+        </section>
+
+        <section id="zh-8">
+          <h2><span class="num">08</span>免费体验、购买与联网</h2>
+          <ul>
+            <li>首次进入开始连续 <strong>7 天</strong>免费体验（604800 秒，区间为 <code>[start, end)</code>，<code>now == end</code> 即到期），到期<strong>不自动扣款</strong>。</li>
+            <li>Android 与 iOS 均在首次进入应用时由本地自动开始计时，无需领取、无需联网领取（不再使用 Apple 零价试用内购商品）。</li>
+            <li>到期后由你<strong>主动一次性买断</strong>，为永久、非消耗型权益；<strong>不是订阅，无自动续费、无周期性扣款</strong>。</li>
+            <li>购买、恢复购买、交易确认、退款与撤销由 Google Play／App Store 执行，我们不经手支付信息。应用不做服务端收据校验，因此退款撤权依赖商店侧可见状态，<strong>不承诺即时回收</strong>。</li>
+            <li>离线边界：已验证的永久购买可离线使用，联网后对账；从未验证的订单不凭本地猜测解锁；无网络时无法保证即时观察退款或商店账号切换。</li>
+          </ul>
+          <p>即使试用到期，历史查看、统计清除、设置、本政策入口与恢复购买入口仍保持可用。</p>
+        </section>
+
+        <section id="zh-9">
+          <h2><span class="num">09</span>我们不承诺的事</h2>
+          <ul>
+            <li>不承诺整个应用在所有版本、所有构建中都不联网。</li>
+            <li>不承诺本地文件已加密。</li>
+            <li>不提供跨商店权益互认，不默认开启家庭共享。</li>
+            <li>非医疗用途：不构成诊断、治疗或任何疗效承诺。</li>
+          </ul>
+        </section>
+
+        <section id="zh-10">
+          <h2><span class="num">10</span>你的权利与行使方式</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>权利</th><th>在本应用中的实现方式</th></tr></thead>
+              <tbody>
+                <tr><td>查看／访问</td><td>「统计」页查看历史与汇总；「设置」页查看当前偏好。数据只存在你的设备上，我们无法远程读取</td></tr>
+                <tr><td>更正</td><td>「设置」页可直接修改音效与触觉开关，夜色声景页可随时调整混音或删除自定义预设。历史会话是对客观时间与操作的记录，不支持改写，可删除后重新产生</td></tr>
+                <tr><td>删除</td><td>「统计」页「清除数据」（含二次确认）；卸载应用可删除全部本地数据；云备份按系统服务规则另行管理</td></tr>
+                <tr><td>撤回同意／停止处理</td><td>本应用无账号、无后台数据采集。关闭偏好开关、停止播放或卸载应用即可；也可在系统设置中撤回通知权限并管理存储</td></tr>
+                <tr><td>账号注销</td><td>本应用无账号体系，无需注销；卸载即终止一切本地处理</td></tr>
+                <tr><td>复制／导出</td><td>当前版本不提供结构化导出或数据便携功能，你可在「统计」页阅读数据；如需该功能，可通过第 13 节联系方式提出</td></tr>
+                <tr><td>投诉与咨询</td><td>通过第 13 节联系我们；也可向履行个人信息保护职责的部门或分发本应用的应用商店投诉</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>由于数据仅存于设备，删除与查阅请求通常需要你在本地完成，我们会提供必要指引，不会以「无法远程操作」为由拒绝答复。行使上述权利不会导致差别对待，也不影响你继续使用现有功能。</p>
+        </section>
+
+        <section id="zh-11">
+          <h2><span class="num">11</span>未成年人</h2>
+          <p>本应用按<strong>成人受众</strong>定位，并非医疗或心理治疗工具，不宣称任何健康或疗效结论，不含第三方广告。</p>
+          <p>本应用<strong>不面向不满 14 周岁的儿童（或您所在司法辖区规定的最低法定数字同意年龄以下的未成年人）</strong>，不提供儿童导向内容，不做画像或个性化推荐，也不会明知而主动收集儿童或未成年人的个人信息。</p>
+          <p>若监护人发现未成年人在未获同意的情况下使用并产生本地记录，或认为未成年人向我们提供了个人信息，请通过 <a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a> 与我们联系；因数据仅在设备上，我们会指导在设备内「清除数据」并卸载应用完成删除。</p>
+        </section>
+
+        <section id="zh-12">
+          <h2><span class="num">12</span>本政策的更新</h2>
+          <p>当数据处理方式、功能或法律要求变化时，我们会更新本页的版本号与「最近更新日期」，并在应用内以显著方式提示。若变更涉及新增个人信息收集、改变处理目的、新增第三方共享或新增联网传输，我们将在生效前重新征求你的同意；依法无需重新取得同意的除外。</p>
+          <p>本政策依据《中华人民共和国个人信息保护法》《网络安全法》《数据安全法》以及移动互联网应用程序个人信息保护相关规范拟定；如本应用在欧洲经济区、英国或美国加州等地区分发，我们还将按当地适用法律（如 GDPR、CCPA／CPRA）履行相应义务。平台侧要求包括 Apple App Store 审核指南 5.1.1 与 App Privacy、Google Play 的 User Data 与 Data Safety 政策，以及国内应用商店的隐私政策、权限与「双清单」审核要求。</p>
+        </section>
+
+        <section id="zh-13">
+          <h2><span class="num">13</span>联系我们</h2>
+          <p>如对本政策、你的权利或本应用的数据处理有疑问、请求或投诉，请通过以下方式联系：</p>
+          <ul>
+            <li>运营者：个人开发者（名称以各应用商店商品页公示的开发者／供应商名称及实名信息为准）</li>
+            <li>隐私联系邮箱：<a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a></li>
+            <li>通信地址：四川省成都市双流区元景路 99 号</li>
+            <li>支持与帮助：<a href="https://www.workbuddy.link/p/R4spP3qBE8T4D0niB4AE5l" target="_blank" rel="noopener">查看 Cyberelax 支持与联系页（v1.1）</a></li>
+            <li>政策公开地址：本页网址</li>
+          </ul>
+          <p class="fine">本页不使用 Cookie，也不做访问统计。</p>
+        </section>
+
+        <section id="zh-a">
+          <h2><span class="num">A</span>附录 A · 信息清单</h2>
+          <p class="fine">完整字段说明见第 3 节。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>信息名称</th><th>使用场景／目的</th><th>处理方式</th><th>是否上传</th><th>可否拒绝</th></tr></thead>
+              <tbody>
+                <tr><td>会话记录（时间、时长、次数、状态）</td><td>本地统计与历史展示</td><td>设备本地生成并存储</td><td class="no">否</td><td>可不使用该功能；已产生记录可随时清除</td></tr>
+                <tr><td>单次操作明细</td><td>操作计数与恢复校验</td><td>设备本地生成并存储</td><td class="no">否</td><td>随会话记录一并清除</td></tr>
+                <tr><td>进行中会话快照</td><td>中断后恢复现场</td><td>设备本地生成并存储</td><td class="no">否</td><td>可结束或放弃会话</td></tr>
+                <tr><td>偏好设置（音效／音量／触觉／语言与外观）</td><td>保存个性化设置</td><td>设备本地生成并存储</td><td class="no">否</td><td>可在「设置」中关闭</td></tr>
+                <tr><td>自定义场景图片（可选）</td><td>自定义场景视觉外观</td><td>仅主动通过系统选择器挑选后本地裁剪存储</td><td class="no">否</td><td>可不启用；可随时恢复默认或卸载删除</td></tr>
+                <tr><td>夜色声景混音与预设</td><td>保存声景混音、自定义预设与定时偏好</td><td>设备本地生成并存储（<code>ambient_state.json</code>）</td><td class="no">否</td><td>可不使用或随时删除自定义预设，卸载即删除</td></tr>
+                <tr><td>已清除记录标识（仅 ID）</td><td>防止已删除记录误复活</td><td>设备本地生成并存储</td><td class="no">否</td><td>随核心流程自动产生，卸载即删除</td></tr>
+                <tr><td>试用与购买权益</td><td>判断功能可用范围、恢复购买</td><td>本地账本；交易标识由商店 SDK 产生</td><td>试用时间<span class="no">否</span>；交易由商店处理</td><td>可不购买；本地账本随卸载删除</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="zh-b">
+          <h2><span class="num">B</span>附录 B · 第三方共享清单</h2>
+          <p>应用自身<strong>不向第三方提供、委托处理、共享、转让或公开披露</strong>你的应用内数据。商店计费通道单独列示如下。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>第三方名称／类型</th><th>共享的信息</th><th>使用目的</th><th>共享方式</th><th>第三方隐私政策</th></tr></thead>
+              <tbody>
+                <tr><td>无（应用自身）</td><td>无</td><td>无</td><td>无</td><td>不适用</td></tr>
+                <tr><td>Google Play Billing／Apple StoreKit（商店计费通道）</td><td>应用包名、商品标识、商店交易标识／purchaseToken，由商店服务处理</td><td>完成购买、确认交易、恢复购买、退款对账</td><td>由操作系统与商店 SDK 完成，不经我方服务器</td><td>见 Google 与 Apple 的隐私政策</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">应用商店与操作系统厂商在下载、更新、支付、退款、崩溃诊断与设备备份等场景中的处理，不属于本应用向第三方共享的行为，请查阅对应平台的隐私政策。</p>
+        </section>
+
+      </article>
+
+      <!-- ============================ English ============================ -->
+      <article data-panel="en" lang="en" hidden>
+        <div class="hero">
+          <p class="eyebrow">Privacy Policy</p>
+          <h1>Privacy Policy</h1>
+          <p class="lede">Cyberelax is a local-first, offline-capable relaxation app. Session records and preferences stay on your device; purchases and restores go through the app store's billing channel. This policy sets out those boundaries item by item.</p>
+          <div class="meta">
+            <span>Version 1.2</span>
+            <span>Effective: 11 November 2026</span>
+            <span>Last updated: 25 December 2026</span>
+            <span>Platforms: iOS / Android</span>
+          </div>
+        </div>
+
+        <section id="en-1">
+          <h2><span class="num">01</span>Who We Are and Scope</h2>
+          <p>The app is developed and operated by an <strong>individual developer</strong> (“we”). The operator is a natural person; the name of record is the developer / seller name and verified identity shown on the corresponding app store listing. Contact email: <a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a>; postal address: No. 99 Yuanjing Road, Shuangliu District, Chengdu, Sichuan, P.R. China.</p>
+          <p>This policy applies to the <strong>Cyberelax</strong> mobile application for iOS and Android, including versions distributed through app stores in mainland China. This page is the public address of this policy.</p>
+          <p>This policy <strong>does not cover</strong> app stores (Apple App Store, Google Play and Chinese app stores), operating system vendors, or backup services you enable yourself. They act as independent controllers for downloads, updates, payments, refunds, crash diagnostics and device backups under their own privacy policies; we cannot access or control those activities.</p>
+          <p>This page is served by a third-party static hosting provider, which may record standard network logs (such as IP address, browser identifier and access time) needed to deliver the page and keep it secure, under its own rules. Those logs are not data produced by the app, are never linked to your in-app records, and are not used for profiling or advertising.</p>
+        </section>
+
+        <section id="en-2">
+          <h2><span class="num">02</span>Three Independent Data Paths</h2>
+          <p>The app involves three kinds of data processing, each with a different boundary:</p>
+          <ol>
+            <li><strong>Local records</strong>: session history, in-progress snapshot, preferences, Night Soundscape mixes and custom presets, cleared-record markers, the trial / purchase ledger, and any custom scene image you actively select are written to the app-private directory assigned by the operating system and are <strong>not uploaded</strong> to us or to any third-party server.</li>
+            <li><strong>System backups</strong>: iCloud or encrypted Finder backups on iOS, and Google One or vendor full-device cloud backup on Android, may include the app's private directory in a backup image. These are services you enable yourself; we never receive that data.</li>
+            <li><strong>Store transactions</strong>: purchases, restores, transaction confirmation and refund reconciliation are handled by Google Play Billing and Apple StoreKit communicating with their own store services, which <strong>requires a network connection</strong>. We do not operate any server that receives this data.</li>
+          </ol>
+          <p>Local records are controlled by this app; system backups and store transactions are controlled by the system services and store platforms you choose. The sections below describe the fields, permissions and deletion behaviour of each kind.</p>
+        </section>
+
+        <section id="en-3">
+          <h2><span class="num">03</span>Information We Process</h2>
+          <p>There is no account system and we do not ask for information that directly identifies you. All items below are generated locally to make the app work and <strong>do not leave your device</strong>, except for the store transaction data described in Section 8, which is produced by the store SDK.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Category</th><th>Fields</th><th>Purpose</th><th>Storage / Transfer</th><th>Retention</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>Session history</td>
+                  <td>Session ID, start and end time (UTC), foreground duration, background-paused duration, operation count, completed or aborted status, end reason (completed / ended early / abandoned)</td>
+                  <td>History and aggregates on the Statistics screen</td>
+                  <td>App-private <code>session_envelope.json</code>; <span class="no">not uploaded</span></td>
+                  <td>Until you clear data or uninstall</td>
+                </tr>
+                <tr>
+                  <td>Per-operation detail</td>
+                  <td>Start and end time of each operation (UTC, microsecond precision), its duration, and end reason (completed / ended early / cancelled / abandoned / interrupted)</td>
+                  <td>Operation counting and consistency checks when restoring a session</td>
+                  <td>Same file; <span class="no">not uploaded</span></td>
+                  <td>Cleared together with the parent session record</td>
+                </tr>
+                <tr>
+                  <td>Active session snapshot</td>
+                  <td>Active session ID, current progress, time anchors, operation count so far, current operation interval, scene state</td>
+                  <td>Resume accurately after backgrounding, calls or process restarts</td>
+                  <td>Same file; <span class="no">not uploaded</span></td>
+                  <td>Cleared when the session settles</td>
+                </tr>
+                <tr>
+                  <td>Preferences</td>
+                  <td>Sound toggle, sound volume, haptics toggle, display language and scene appearance options</td>
+                  <td>Remember your settings</td>
+                  <td>Same file; <span class="no">not uploaded</span></td>
+                  <td>Until you uninstall</td>
+                </tr>
+                <tr>
+                  <td>Custom scene image (optional)</td>
+                  <td>Only a single image you actively pick through the OS photo picker, cropped locally into a PNG copy (no photo library listing or EXIF / location metadata is read)</td>
+                  <td>Customise scene visual appearance</td>
+                  <td>App-private <code>custom_skins/</code> directory; <span class="no">not uploaded</span></td>
+                  <td>Until you reset to default in the app or uninstall</td>
+                </tr>
+                <tr>
+                  <td>Night Soundscape mixes &amp; presets</td>
+                  <td>Last mix tracks and per-track volumes, master volume, modulation mode, custom presets (preset ID, name, track volumes, UTC created/updated timestamps), last sleep timer duration; Android also stores a private boolean flag if you decline the notification prompt to avoid re-prompting</td>
+                  <td>Remember your Night Soundscape mixes, custom presets and timer preferences, and avoid repeated prompts after declining notification access</td>
+                  <td>Separate app-private <code>ambient_state.json</code> (written via atomic temp file <code>ambient_state.json.tmp</code>; corrupted payloads quarantined locally as <code>ambient_state.json.corrupt</code>); <span class="no">not uploaded</span></td>
+                  <td>Until you delete custom presets in the app or uninstall (clearing statistics does not delete soundscape mixes or presets)</td>
+                </tr>
+                <tr>
+                  <td>Cleared-record markers</td>
+                  <td>Session ID strings only (no time, duration or count data), including the local ID namespace and sequence counter</td>
+                  <td>Prevent deleted records from reappearing through in-flight writes or recovery</td>
+                  <td>App-private <code>session_envelope.json</code>; <span class="no">not uploaded</span></td>
+                  <td>Until you uninstall</td>
+                </tr>
+                <tr>
+                  <td>Trial / purchase entitlement</td>
+                  <td>Trial start and end (UTC), trial origin (local first launch; read-compatible with legacy Apple zero-price trial ledgers), product identifier, store transaction identifier or purchaseToken, opaque store-account binding identifier, verification and revocation state, event sequence and timestamps</td>
+                  <td>Determine feature access, support restore purchases and refund reconciliation</td>
+                  <td>Separate <code>entitlement_ledger.json</code>; trial times and ledger <span class="no">not uploaded</span>; transaction identifiers are produced on-device by the store SDK</td>
+                  <td>Follows the local ledger; clearing statistics never deletes a valid purchase or trial record</td>
+                </tr>
+                <tr>
+                  <td>App version</td>
+                  <td>Installed package version and build number</td>
+                  <td>Display the version in Settings → About</td>
+                  <td>Read at runtime, not persisted; <span class="no">not uploaded</span></td>
+                  <td>Not retained</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>What we expressly do not collect</h3>
+          <p>Name, nickname, phone number, email address, credentials, government ID, contacts, SMS, call logs, full photo library listings or media metadata (EXIF / location), camera frames, audio recordings, precise or approximate location, Bluetooth or nearby devices, clipboard contents, calendar, advertising identifiers, device identifiers such as IMEI / MEID / MAC, IP address, biometric data, health or medical data, mood scores, browsing or search history, or device fingerprints used for cross-app tracking.</p>
+          <p>We do not read files from shared public storage, nor write your data to the photo library, Downloads folder or external storage. Session IDs and transaction identifiers only label local records and entitlements; they are not linked to your real-world identity and are not used for cross-app tracking.</p>
+          <p>There is <strong>no account system</strong>: no registration, login or third-party identity binding. Accordingly there is no “account deletion” process — there is no account to delete.</p>
+        </section>
+
+        <section id="en-4">
+          <h2><span class="num">04</span>Device Permissions</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Permission / capability</th><th>Status</th><th>Detail</th></tr></thead>
+              <tbody>
+                <tr><td>Camera, microphone, recording</td><td class="no">Not requested</td><td>Sounds are bundled local audio assets (<code>.ogg</code> (Opus), <code>.wav</code>, and <code>.flac</code>) played strictly on-device; no audio or image is captured</td></tr>
+                <tr><td>Location, Bluetooth, contacts, SMS, phone, calendar</td><td class="no">Not requested</td><td>No feature depends on them</td></tr>
+                <tr><td>Remote / marketing push notifications</td><td class="no">Not used</td><td>No push SDK is included; we never send marketing, promotional or remote push notifications</td></tr>
+                <tr><td>Media playback control notification (Android 13+ <code>POST_NOTIFICATIONS</code>)</td><td class="yes">Requested on demand; optional</td><td>Requested at most once on Android 13+ when you start Night Soundscape playback, solely to display system media playback controls on the lock screen and notification shade; never used for marketing, promotional or remote push notifications; declining does not block audio playback and can be changed anytime in system settings</td></tr>
+                <tr><td>Foreground media playback &amp; wake lock (Android <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code>; iOS audio playback mode)</td><td class="yes">Used only during user-initiated playback</td><td>Used strictly while you actively play Night Soundscape audio so playback continues smoothly when the screen locks or you switch apps; stops when you pause, stop, or the sleep timer finishes; performs zero background data collection, tracking or telemetry</td></tr>
+                <tr><td>Read / write public external storage or broad photo library access</td><td class="no">Not requested</td><td>Data is written only to the app-private sandbox; no broad storage or photo library permission is requested</td></tr>
+                <tr><td>Single-image OS photo picker (Photo Picker / PHPicker)</td><td class="yes">On demand, no library permission</td><td>Invoked only when you tap to set a custom scene image; reads only the single image you choose and saves a cropped copy locally</td></tr>
+                <tr><td>Haptics (Android <code>VIBRATE</code>)</td><td class="yes">Declared on Android / OS haptics API on iOS</td><td>Declares <code>android.permission.VIBRATE</code> on Android and uses standard OS haptic APIs on iOS for short tactile feedback; can be turned off in Settings</td></tr>
+                <tr><td>Network (Android <code>INTERNET</code>)</td><td class="no">Not declared in release builds</td><td>The release manifest declares no such permission; only debug / profile variants declare it for Flutter hot reload and debugging and are never shipped. No network exceptions are configured on iOS</td></tr>
+                <tr><td>Google Play billing (<code>com.android.vending.BILLING</code>)</td><td class="yes">Declared</td><td>Provided by the Billing client to query products, start purchases, confirm transactions and restore purchases with Play</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Network access:</strong> purchase and restore traffic goes through the store service, and the app does not connect directly to any developer server. The release build declares no <code>INTERNET</code> permission, so this version has no channel for uploading data to our servers.</p>
+        </section>
+
+        <section id="en-5">
+          <h2><span class="num">05</span>SDKs and Sharing</h2>
+          <p>The app contains <strong>no</strong> advertising, analytics, crash reporting, attribution, remote push, map, social login, cloud sync or AI SDK, and no third-party tracking or profiling code.</p>
+          <p>The app <strong>does include store billing SDKs</strong>: Google Play Billing (<code>com.android.billingclient</code>) on Android and StoreKit on iOS (via the <code>in_app_purchase</code> plugin). Their use is limited to querying products, starting purchases, confirming transactions, restoring purchases and reconciling refunds.</p>
+          <p>Runtime dependencies are functional open-source libraries: Flutter SDK, <code>path</code>, <code>http</code>, <code>flutter_soloud</code>, <code>audio_service</code>, <code>audio_session</code>, <code>package_info_plus</code>, <code>url_launcher</code>, <code>in_app_purchase</code> and <code>image_picker</code>; <code>flutter_lints</code> and <code>integration_test</code> are development-only. Full licence information is available in Settings → Open-source licences.</p>
+          <p>We <strong>do not share, sell or rent</strong> in-app data; the app itself does not provide, entrust, disclose or transfer your in-app data to third parties. The store billing channel (Google Play Billing / Apple StoreKit) exchanges transaction identifiers with its own store service to complete purchases, confirm transactions, restore purchases and reconcile refunds — that is processing between the store SDK and its platform, not us handing your data to a third party. See Appendix B for the itemised entries.</p>
+        </section>
+
+        <section id="en-6">
+          <h2><span class="num">06</span>Storage, Security and Retention</h2>
+          <div class="grid-2">
+            <div class="cell"><b>Android</b><span>App-private files directory (<code>Context.getFilesDir()</code>) sandbox</span></div>
+            <div class="cell"><b>iOS</b><span>Application Support directory inside the app sandbox</span></div>
+          </div>
+          <p>Data is kept in versioned JSON files (<code>session_envelope.json</code>, <code>ambient_state.json</code>, <code>entitlement_ledger.json</code>) written via a temporary file (<code>.tmp</code>) and atomic replacement, reducing the risk of corruption if a write is interrupted; if the ambient configuration becomes corrupted, it is quarantined locally as <code>ambient_state.json.corrupt</code> and falls back to safe defaults. We never write your data to shared paths, the photo library or Downloads.</p>
+          <div class="callout note">
+            <p><strong>Storage security:</strong> local data security relies on OS app-sandbox isolation and your device's screen lock, system encryption and OS updates. The app <strong>does not apply additional application-layer encryption</strong> to these files, and we make no claim that local data is “encrypted at rest”.</p>
+          </div>
+          <p><strong>Retention:</strong> data remains on your device until you delete it or uninstall the app. We operate no server, so there is no server-side retention period. Uninstalling normally removes the app's private data, while backup images you created earlier remain governed by the relevant backup service.</p>
+          <p><strong>The scope of “Clear data”</strong>: after a confirmation on the Statistics screen, historical session details are removed, while the in-progress session, preferences, Night Soundscape mixes and custom presets (<code>ambient_state.json</code>), purchase / trial entitlement ledger and ID-only cleared-record markers are <strong>retained</strong> to prevent accidental resurrection. It is not a full wipe of all app data. For complete removal, clear the data, uninstall the app and manage any related system backups yourself.</p>
+        </section>
+
+        <section id="en-7">
+          <h2><span class="num">07</span>OS Backup Boundary</h2>
+          <p>“Local-first” means the app itself offers no cloud sync and transmits nothing to our servers or to third-party servers; it does <strong>not</strong> promise that data can never enter a full-device backup you enable yourself.</p>
+          <p>If you enable iCloud, encrypted Finder backups, Google One or a vendor's full-device cloud backup, historical statistics may be restored to a new device from that image. Whether a transfer crosses borders depends on the backup service you chose and your account region; we can neither access nor control that process.</p>
+          <p>These backups are optional, can be turned off in system settings, and are independent of this app's own data processing.</p>
+        </section>
+
+        <section id="en-8">
+          <h2><span class="num">08</span>Trial, Purchase and Network</h2>
+          <ul>
+            <li>A continuous <strong>7-day</strong> free experience starts on first launch (604800 seconds, interval <code>[start, end)</code>, expiring when <code>now == end</code>). Expiry never triggers an automatic charge.</li>
+            <li>On both Android and iOS, the 7-day timer starts locally on first launch — nothing to claim and no network or zero-price trial product needed to start it.</li>
+            <li>After expiry you may make a <strong>one-time purchase</strong>, a permanent non-consumable entitlement. It is <strong>not a subscription</strong>: no auto-renewal and no recurring charges.</li>
+            <li>Purchases, restores, confirmations, refunds and revocations are executed by Google Play / the App Store; we never handle payment details. The app performs no server-side receipt validation, so a refund-driven revocation depends on the state visible to the store and is <strong>not guaranteed to be immediate</strong>.</li>
+            <li>Offline boundary: a verified permanent purchase works offline and reconciles when back online; an unverified order is never unlocked on a local guess; without a network we cannot guarantee prompt visibility of refunds or store-account switches.</li>
+          </ul>
+          <p>Even after the trial expires, history viewing, clearing statistics, settings, this policy and the restore-purchase entry point remain available.</p>
+        </section>
+
+        <section id="en-9">
+          <h2><span class="num">09</span>What We Do Not Promise</h2>
+          <ul>
+            <li>We do not promise that the app never uses the network in every version or build.</li>
+            <li>We do not promise that local files are encrypted.</li>
+            <li>We do not offer cross-store entitlement recognition and do not enable family sharing by default.</li>
+            <li>Not for medical use: the app is not a diagnostic or treatment tool and makes no efficacy claims.</li>
+          </ul>
+        </section>
+
+        <section id="en-10">
+          <h2><span class="num">10</span>Your Rights and How to Exercise Them</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Right</th><th>How it works in this app</th></tr></thead>
+              <tbody>
+                <tr><td>Access</td><td>View history and aggregates on Statistics, and current preferences in Settings. Data lives only on your device; we cannot read it remotely</td></tr>
+                <tr><td>Rectification</td><td>Change sound and haptics in Settings, or adjust mixes and delete custom presets in Night Soundscape. Historical sessions are objective time and action records and cannot be edited; delete them and generate new ones instead</td></tr>
+                <tr><td>Erasure</td><td>“Clear data” on Statistics (with confirmation); uninstalling removes all local data; manage cloud backups under your backup service's rules</td></tr>
+                <tr><td>Withdraw consent / stop processing</td><td>No account and zero background data collection. Turn off preferences, stop playback, or uninstall; OS settings also let you revoke notification permission and manage storage</td></tr>
+                <tr><td>Account deletion</td><td>No account exists, so there is nothing to delete; uninstalling ends all local processing</td></tr>
+                <tr><td>Copy / portability</td><td>The current version offers no structured export or portability feature; you can read your data on Statistics. To request such a feature, contact us per Section 13</td></tr>
+                <tr><td>Complaints</td><td>Contact us per Section 13, or complain to the competent data protection authority or the distributing app store</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Because the data is stored only on-device, deletion and access requests usually need to be completed on your device; we will provide guidance and will not refuse to answer on the grounds that we cannot act remotely. Exercising these rights will not result in discriminatory treatment or loss of existing functionality.</p>
+        </section>
+
+        <section id="en-11">
+          <h2><span class="num">11</span>Minors</h2>
+          <p>The app is positioned for an <strong>adult audience</strong>, is not a medical or psychotherapy tool, makes no health or efficacy claims, and contains no third-party advertising.</p>
+          <p>This app is <strong>not directed to children under 14 (or the applicable minimum statutory age of digital consent in your jurisdiction)</strong>, offers no child-directed content, performs no profiling or personalised recommendations, and does not knowingly collect personal information from children or minors.</p>
+          <p>If a parent or guardian finds that a minor used the app without consent and generated local records, or believes a minor provided personal information to us, please contact <a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a>; because local records exist only on the device, we will guide you through “Clear data” and uninstalling the app.</p>
+        </section>
+
+        <section id="en-12">
+          <h2><span class="num">12</span>Changes to This Policy</h2>
+          <p>When our data practices, features or legal obligations change, we will update the version number and “last updated” date on this page and give prominent notice in the app. If a change introduces new personal-information collection, a new purpose, new third-party sharing or new network transmission, we will seek your consent before it takes effect, except where law provides otherwise.</p>
+          <p>This policy is drafted with reference to the PRC Personal Information Protection Law, Cybersecurity Law, Data Security Law and applicable rules on personal information protection in mobile apps. If the app is distributed in the EEA, the UK or California, we will also meet applicable local obligations (such as GDPR and CCPA / CPRA). Platform requirements include Apple App Store Review Guideline 5.1.1 and App Privacy, Google Play User Data and Data Safety policies, and the privacy, permission and dual-inventory rules of Chinese app stores.</p>
+        </section>
+
+        <section id="en-13">
+          <h2><span class="num">13</span>Contact Us</h2>
+          <p>For questions, requests or complaints about this policy, your rights or our data practices:</p>
+          <ul>
+            <li>Operator: individual developer (name as shown on the store listing as developer / seller)</li>
+            <li>Privacy email: <a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a></li>
+            <li>Postal address: No. 99 Yuanjing Road, Shuangliu District, Chengdu, Sichuan, P.R. China</li>
+            <li>Support &amp; Help: <a href="https://www.workbuddy.link/p/R4spP3qBE8T4D0niB4AE5l" target="_blank" rel="noopener">View Cyberelax Support &amp; Contact (v1.1)</a></li>
+            <li>Policy URL: this page</li>
+          </ul>
+          <p class="fine">This page sets no cookies and runs no analytics.</p>
+        </section>
+
+        <section id="en-a">
+          <h2><span class="num">A</span>Appendix A · Data Inventory</h2>
+          <p class="fine">See Section 3 for full field descriptions.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item</th><th>Scenario / purpose</th><th>Processing</th><th>Uploaded</th><th>Can refuse</th></tr></thead>
+              <tbody>
+                <tr><td>Session records (time, duration, count, status)</td><td>Local statistics and history</td><td>Generated and stored on device</td><td class="no">No</td><td>You may skip the feature; existing records can be cleared</td></tr>
+                <tr><td>Per-operation detail</td><td>Operation counting and restore checks</td><td>Generated and stored on device</td><td class="no">No</td><td>Cleared with the parent session record</td></tr>
+                <tr><td>Active session snapshot</td><td>Resume after interruption</td><td>Generated and stored on device</td><td class="no">No</td><td>End or abandon the session</td></tr>
+                <tr><td>Preferences (sound / volume / haptics / language &amp; appearance)</td><td>Save personal settings</td><td>Generated and stored on device</td><td class="no">No</td><td>Turn off in Settings</td></tr>
+                <tr><td>Custom scene image (optional)</td><td>Customise scene visual appearance</td><td>Picked actively via OS picker, cropped and stored locally</td><td class="no">No</td><td>Optional; reset to default anytime or uninstall</td></tr>
+                <tr><td>Night Soundscape mixes &amp; presets</td><td>Save soundscape mixes, custom presets and timer preferences</td><td>Generated and stored on device (<code>ambient_state.json</code>)</td><td class="no">No</td><td>Optional; delete custom presets anytime or uninstall</td></tr>
+                <tr><td>Cleared-record markers (IDs only)</td><td>Prevent deleted records from reappearing</td><td>Generated and stored on device</td><td class="no">No</td><td>Produced automatically; removed on uninstall</td></tr>
+                <tr><td>Trial / purchase entitlement</td><td>Feature access and restore purchases</td><td>Local ledger; transaction identifiers produced by the store SDK</td><td>Trial times <span class="no">no</span>; transactions handled by the store</td><td>Purchase is optional; ledger removed on uninstall</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="en-b">
+          <h2><span class="num">B</span>Appendix B · Third-Party Sharing Inventory</h2>
+          <p>The app itself <strong>does not provide, entrust, share, transfer or publicly disclose</strong> your in-app data to third parties. The store billing channel is listed separately below.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Third party / type</th><th>Information shared</th><th>Purpose</th><th>Method</th><th>Their policy</th></tr></thead>
+              <tbody>
+                <tr><td>None (the app itself)</td><td>None</td><td>None</td><td>None</td><td>Not applicable</td></tr>
+                <tr><td>Google Play Billing / Apple StoreKit (store billing channel)</td><td>App package name, product identifier, store transaction identifier / purchaseToken, processed by the store service</td><td>Complete purchases, confirm transactions, restore purchases, reconcile refunds</td><td>Handled by the OS and store SDK; never through our servers</td><td>See Google's and Apple's privacy policies</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">Processing by app stores and OS vendors for downloads, updates, payments, refunds, crash diagnostics and device backups is not sharing by this app; please refer to the relevant platform privacy policies.</p>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <span>Cyberelax · Privacy Policy v1.2 · Updated 25 December 2026</span>
+    <span>
+      <a href="https://www.workbuddy.link/p/R4spP3qBE8T4D0niB4AE5l" target="_blank" rel="noopener">Support / 支持与联系</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.lang-switch button'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+  var navs = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+
+  function currentLang() {
+    var h = window.location.hash.toLowerCase();
+    return (h === '#en' || h.indexOf('#en-') === 0) ? 'en' : 'zh';
+  }
+
+  function apply(lang) {
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    document.title = lang === 'en' ? 'Privacy Policy · Cyberelax' : '隐私权政策 · Cyberelax';
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    panels.forEach(function (p) {
+      p.hidden = p.getAttribute('data-panel') !== lang;
+    });
+    navs.forEach(function (n) {
+      n.classList.toggle('is-active', n.getAttribute('data-nav') === lang);
+    });
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-lang');
+      if (lang === 'en') {
+        window.location.hash = 'en';
+        apply('en');
+      } else {
+        if (currentLang() === 'en') {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        apply('zh');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  window.addEventListener('hashchange', function () { apply(currentLang()); });
+  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+  apply(currentLang());
+})();
+</script>
+</body>
+</html>

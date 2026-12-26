@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1214">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="获取 Cyberelax（iOS App Store 与 Android Google Play）：智能识别设备平台、微信等内置浏览器引导与桌面扫码下载。">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<title>获取 Cyberelax · Smart App Link</title>
+<style>:root{--bg-page:#0f1214;--accent:#f5a45a;}</style>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content / 跳至正文</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="../">
+      <img class="brand-icon" src="../assets/icon.svg" alt="Cyberelax" width="34" height="34">
+      <span>Cyberelax</span>
+      <span class="brand-sub" data-panel="zh">应用获取入口</span>
+      <span class="brand-sub" data-panel="en" hidden>Smart App Link</span>
+    </a>
+
+    <div class="header-tools">
+      <a class="btn btn-ghost btn-sm" href="../">
+        <span data-panel="zh">返回主页</span>
+        <span data-panel="en" hidden>Home</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language toggle">
+        <button type="button" id="btn-zh" aria-pressed="true">中文</button>
+        <button type="button" id="btn-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="router-shell">
+  <div class="container">
+    <section class="router-hero">
+      <div class="router-top">
+        <img class="router-icon" src="../assets/icon.svg" alt="Cyberelax" width="56" height="56">
+        <div>
+          <h1 data-panel="zh" lang="zh-CN">获取 Cyberelax</h1>
+          <h1 data-panel="en" lang="en" hidden>Get Cyberelax</h1>
+          <p class="lede" data-panel="zh" lang="zh-CN">放松，专注，然后继续 · 7 天本地免费体验，满意后一次买断 US$1.99，无订阅无广告。</p>
+          <p class="lede" data-panel="en" lang="en" hidden>Relax, Focus, and Move On. 7-day local free trial, then optional US$1.99 one-time unlock — no subscriptions, no ads.</p>
+        </div>
+      </div>
+
+      <!-- Dynamic route banner (populated by JS) -->
+      <div id="route-banner" class="status-banner" role="status" aria-live="polite">
+        <div data-panel="zh" lang="zh-CN">
+          <strong id="banner-title-zh">正在为你匹配最合适的获取方式</strong>
+          <div id="banner-body-zh">你可以直接在下方选择 iOS App Store、Android Google Play，或使用手机扫描二维码。</div>
+        </div>
+        <div data-panel="en" lang="en" hidden>
+          <strong id="banner-title-en">Choosing the best way to open Cyberelax</strong>
+          <div id="banner-body-en">Choose Apple App Store or Google Play below, or scan the QR code with your phone.</div>
+        </div>
+
+        <ol id="webview-steps-zh" class="webview-steps" hidden>
+          <li>点击当前应用右上角菜单（···）</li>
+          <li>选择「在默认浏览器 / Safari 中打开」</li>
+          <li>或点击下方按钮复制链接，在系统浏览器中粘贴访问</li>
+        </ol>
+        <ol id="webview-steps-en" class="webview-steps" hidden>
+          <li>Tap the menu button (···) in the top-right corner of this app</li>
+          <li>Choose “Open in Browser” or “Open in Safari”</li>
+          <li>Or copy this link below and paste it into your system browser</li>
+        </ol>
+
+        <div class="copy-row">
+          <a id="btn-primary-redirect" class="btn btn-primary btn-sm" href="#store-cards" hidden>
+            <span data-panel="zh">立即前往商店</span>
+            <span data-panel="en" hidden>Open Store Now</span>
+          </a>
+          <button type="button" id="btn-cancel-redirect" class="btn btn-ghost btn-sm" hidden>
+            <span data-panel="zh">取消自动跳转</span>
+            <span data-panel="en" hidden>Cancel Auto-Redirect</span>
+          </button>
+          <button type="button" id="btn-copy-link" class="btn btn-secondary btn-sm">
+            <span data-panel="zh">复制获取链接</span>
+            <span data-panel="en" hidden>Copy Link</span>
+          </button>
+          <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="router-grid" id="store-cards">
+      <div class="store-stack">
+        <!-- iOS Card -->
+        <article class="store-card">
+          <div class="store-card-head">
+            <h2>Apple App Store (iOS / iPadOS)</h2>
+            <span id="ios-status-badge" class="badge-state">
+              <span data-panel="zh">准备上线</span>
+              <span data-panel="en" hidden>Coming Soon</span>
+            </span>
+          </div>
+          <p data-panel="zh" lang="zh-CN">
+            适配 iPhone 与 iPad，支持 29 轨离线夜色声景、锁屏后台播放与触感轻场景。7 天免费体验，一次性买断 US$1.99。
+          </p>
+          <p data-panel="en" lang="en" hidden>
+            Built for iPhone and iPad with 29 offline night soundscapes, lockscreen playback, and tactile scenes. 7-day free trial, then US$1.99 once forever.
+          </p>
+          <div class="copy-row">
+            <a id="link-ios-store" class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6848188758?mt=8&amp;ct=organic" rel="noopener">
+              <span data-panel="zh">打开 App Store</span>
+              <span data-panel="en" hidden>Open App Store</span>
+            </a>
+            <a id="link-testflight" class="btn btn-secondary btn-sm" href="#" rel="noopener" hidden>
+              <span data-panel="zh">加入 TestFlight 测试</span>
+              <span data-panel="en" hidden>Join TestFlight Beta</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Android Card -->
+        <article class="store-card">
+          <div class="store-card-head">
+            <h2>Google Play (Android)</h2>
+            <span id="android-status-badge" class="badge-state">
+              <span data-panel="zh">封闭测试中</span>
+              <span data-panel="en" hidden>Closed Testing</span>
+            </span>
+          </div>
+          <p data-panel="zh" lang="zh-CN">
+            正式发布包不申请 INTERNET 权限，全部声景与交互本地离线运行；仅商店购买与恢复购买通过 Google Play 完成。
+          </p>
+          <p data-panel="en" lang="en" hidden>
+            Release package omits Android INTERNET permission; all scenes and audio run locally offline, with optional purchase and restore handled by Google Play.
+          </p>
+          <div class="copy-row">
+            <a id="link-android-testing" class="btn btn-primary btn-sm" href="https://play.google.com/apps/testing/com.ggaier.cyberelax" rel="noopener">
+              <span data-panel="zh">加入 Google Play 测试</span>
+              <span data-panel="en" hidden>Join Google Play Testing</span>
+            </a>
+            <a id="link-android-store" class="btn btn-secondary btn-sm" href="https://play.google.com/store/apps/details?id=com.ggaier.cyberelax" rel="noopener">
+              <span data-panel="zh">查看 Google Play 商店页</span>
+              <span data-panel="en" hidden>Open Google Play</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Web Preview Card -->
+        <article class="store-card">
+          <div class="store-card-head">
+            <h2>
+              <span data-panel="zh">先在浏览器试听夜色舞台</span>
+              <span data-panel="en" hidden>Try the Web Ambient Stage Now</span>
+            </h2>
+          </div>
+          <p data-panel="zh" lang="zh-CN">
+            使用电脑访问或等待商店公开上架期间，可直接打开 433 KB 原生 WebGL2「云崖禅坐」在线互动舞台，体验夜雾与实时合成禅音。
+          </p>
+          <p data-panel="en" lang="en" hidden>
+            On desktop or waiting for public store availability? Explore our 433 KB standalone WebGL2 Zen Cliff ambient stage right in your browser.
+          </p>
+          <div class="copy-row">
+            <a class="btn btn-secondary btn-sm" href="../stage/zen-cliff.html">
+              <span data-panel="zh">打开在线舞台</span>
+              <span data-panel="en" hidden>Launch Zen Cliff Stage</span>
+            </a>
+            <a class="btn btn-ghost btn-sm" href="../">
+              <span data-panel="zh">浏览完整功能介绍</span>
+              <span data-panel="en" hidden>Explore Product Overview</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Inline SVG QR Card -->
+      <aside class="qr-card" aria-label="Mobile QR Code">
+        <div id="qr-container" class="qr-box"></div>
+        <h2>
+          <span data-panel="zh">手机扫码直达</span>
+          <span data-panel="en" hidden>Scan on Your Phone</span>
+        </h2>
+        <p data-panel="zh" lang="zh-CN">
+          使用 iPhone 或 Android 相机扫码，自动识别系统并保留来源归因，无需任何 Cookie 或第三方追踪。
+        </p>
+        <p data-panel="en" lang="en" hidden>
+          Scan with your iPhone or Android camera to route straight to your store with zero cookies or third-party tracking.
+        </p>
+        <code id="share-url-preview" class="code-chip">https://ggaier.github.io/cyberelax-site/get/</code>
+      </aside>
+    </div>
+
+    <div class="attr-meta">
+      <div>
+        <span data-panel="zh">来源通道：</span>
+        <span data-panel="en" hidden>Channel: </span>
+        <strong id="channel-label">Official Website</strong>
+      </div>
+      <div>
+        <span data-panel="zh">无 Cookie · 无第三方统计脚本 · 联系：</span>
+        <span data-panel="en" hidden>Zero cookies · Zero analytics scripts · Contact: </span>
+        <a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>© 2026 Cyberelax · Smart App Link</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../"><span data-panel="zh">产品主页</span><span data-panel="en" hidden>Home</span></a>
+        <a href="../stage/zen-cliff.html"><span data-panel="zh">互动舞台</span><span data-panel="en" hidden>Web Stage</span></a>
+        <a href="../privacy-policy/"><span data-panel="zh">隐私权政策 (v1.2)</span><span data-panel="en" hidden>Privacy Policy (v1.2)</span></a>
+        <a href="../support/"><span data-panel="zh">支持与联系</span><span data-panel="en" hidden>Support</span></a>
+        <a href="../terms/"><span data-panel="zh">使用条款 (v1.1)</span><span data-panel="en" hidden>Terms of Use (v1.1)</span></a>
+        <a href="mailto:jwenbo52@gmail.com">jwenbo52@gmail.com</a>
+      </nav>
+    </div>
+    <p class="footer-disclaimer" data-panel="zh" lang="zh-CN">
+      Cyberelax 面向成年受众（不面向不满 14 周岁儿童），仅为日常放松与专注工具，并非医疗器械、诊断或治疗产品。
+    </p>
+    <p class="footer-disclaimer" data-panel="en" lang="en" hidden>
+      Cyberelax is intended for adult audiences (not directed at children under 14). It is an everyday relaxation and focus app, not a medical device or treatment.
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/qr-svg.js"></script>
+<script src="../assets/smart-link.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'cyberelax_site_lang';
+  var SL = window.CyberelaxSmartLink;
+  var QR = window.CyberelaxQR;
+  if (!SL) return;
+
+  var route = SL.resolveRoute({
+    search: window.location.search,
+    userAgent: navigator.userAgent,
+    maxTouchPoints: navigator.maxTouchPoints || 0,
+  });
+  var cfg = SL.STORE_CONFIG;
+
+  var btnZh = document.getElementById('btn-zh');
+  var btnEn = document.getElementById('btn-en');
+  var zhPanels = document.querySelectorAll('[data-panel="zh"]');
+  var enPanels = document.querySelectorAll('[data-panel="en"]');
+  var currentLang = 'zh';
+
+  function getChannelLabel(lang) {
+    var preset = SL.CHANNEL_PRESETS[route.attribution.src];
+    if (preset) {
+      return lang === 'en' ? preset.label_en : preset.label_zh;
+    }
+    if (route.attribution.utm_source && route.attribution.utm_source !== 'direct') {
+      return route.attribution.utm_source + ' (' + route.attribution.utm_medium + ')';
+    }
+    return lang === 'en' ? 'Direct' : '直接访问';
+  }
+
+  function applyLang(lang, persist) {
+    currentLang = lang === 'en' ? 'en' : 'zh';
+    var isEn = currentLang === 'en';
+    document.documentElement.lang = isEn ? 'en' : 'zh-CN';
+    document.title = isEn ? 'Get Cyberelax · Smart App Link' : '获取 Cyberelax · Smart App Link';
+
+    for (var i = 0; i < zhPanels.length; i++) zhPanels[i].hidden = isEn;
+    for (var j = 0; j < enPanels.length; j++) enPanels[j].hidden = !isEn;
+    if (btnZh) btnZh.setAttribute('aria-pressed', String(!isEn));
+    if (btnEn) btnEn.setAttribute('aria-pressed', String(isEn));
+
+    var webviewZh = document.getElementById('webview-steps-zh');
+    var webviewEn = document.getElementById('webview-steps-en');
+    if (route.action === 'webview_guide') {
+      if (webviewZh) webviewZh.hidden = isEn;
+      if (webviewEn) webviewEn.hidden = !isEn;
+    }
+
+    var chanEl = document.getElementById('channel-label');
+    if (chanEl) chanEl.textContent = getChannelLabel(currentLang);
+
+    if (persist) {
+      try { window.localStorage.setItem(STORAGE_KEY, currentLang); } catch (_) {}
+    }
+  }
+
+  function detectLang() {
+    if (route.attribution.lang) return route.attribution.lang;
+    try {
+      var saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    var nav = (navigator.language || '').toLowerCase();
+    return nav.indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+
+  if (btnZh) btnZh.addEventListener('click', function () { applyLang('zh', true); });
+  if (btnEn) btnEn.addEventListener('click', function () { applyLang('en', true); });
+
+  // Populate store links & status badges
+  var iosLink = document.getElementById('link-ios-store');
+  var tfLink = document.getElementById('link-testflight');
+  var androidLink = document.getElementById('link-android-store');
+  var testingLink = document.getElementById('link-android-testing');
+  var iosBadge = document.getElementById('ios-status-badge');
+  var androidBadge = document.getElementById('android-status-badge');
+
+  if (iosLink) iosLink.href = route.urls.iosUrl;
+  if (androidLink) androidLink.href = route.urls.androidUrl;
+  if (testingLink && route.urls.playTestingUrl) testingLink.href = route.urls.playTestingUrl;
+
+  if (tfLink && route.urls.testflightUrl) {
+    tfLink.href = route.urls.testflightUrl;
+    tfLink.hidden = false;
+  }
+
+  if (cfg.iosLive && iosBadge) {
+    iosBadge.classList.add('is-live');
+    iosBadge.innerHTML = '<span data-panel="zh">已上线</span><span data-panel="en" hidden>Available</span>';
+  }
+  if (cfg.androidLive && androidBadge) {
+    androidBadge.classList.add('is-live');
+    androidBadge.innerHTML = '<span data-panel="zh">已上线</span><span data-panel="en" hidden>Available</span>';
+  }
+
+  // Render inline SVG QR Code for shareUrl
+  var qrBox = document.getElementById('qr-container');
+  var sharePreview = document.getElementById('share-url-preview');
+  if (sharePreview) sharePreview.textContent = route.urls.shareUrl;
+  if (qrBox && QR) {
+    qrBox.innerHTML = QR.renderQrSvg(route.urls.shareUrl, {
+      size: 200,
+      quietZone: 4,
+      fg: '#0f1214',
+      bg: '#ffffff',
+      ariaLabel: 'QR code for ' + route.urls.shareUrl,
+    });
+  }
+
+  // Route banner & optional live redirect
+  var titleZh = document.getElementById('banner-title-zh');
+  var bodyZh = document.getElementById('banner-body-zh');
+  var titleEn = document.getElementById('banner-title-en');
+  var bodyEn = document.getElementById('banner-body-en');
+  var primaryRedirectBtn = document.getElementById('btn-primary-redirect');
+  var cancelBtn = document.getElementById('btn-cancel-redirect');
+  var redirectTimer = null;
+
+  var appLabelsZh = {
+    wechat: '微信',
+    xiaohongshu: '小红书',
+    douyin: '抖音',
+    bilibili: 'B 站',
+    weibo: '微博',
+    qq: 'QQ',
+  };
+  var appLabelsEn = {
+    wechat: 'WeChat',
+    xiaohongshu: 'Xiaohongshu',
+    douyin: 'Douyin',
+    bilibili: 'Bilibili',
+    weibo: 'Weibo',
+    qq: 'QQ',
+  };
+
+  if (route.action === 'webview_guide') {
+    var nameZh = appLabelsZh[route.inAppBrowser] || '当前内置浏览器';
+    var nameEn = appLabelsEn[route.inAppBrowser] || 'this in-app browser';
+    if (titleZh) titleZh.textContent = '请在系统浏览器中打开（当前检测到 ' + nameZh + ' 内置浏览）';
+    if (bodyZh) bodyZh.textContent = nameZh + ' 会拦截应用商店直跳。请按下方步骤切换到 Safari 或系统浏览器，或直接复制链接。';
+    if (titleEn) titleEn.textContent = 'Open in your system browser (' + nameEn + ' detected)';
+    if (bodyEn) bodyEn.textContent = nameEn + ' blocks direct store redirects. Switch to Safari or Chrome using the steps below, or copy this link.';
+  } else if (route.action === 'redirect' && route.redirectUrl) {
+    var storeZh = route.targetPlatform === 'ios' ? 'Apple App Store' : 'Google Play';
+    var storeEn = storeZh;
+    if (titleZh) titleZh.textContent = '正在为你跳转至 ' + storeZh + '…';
+    if (bodyZh) bodyZh.textContent = '若 2 秒内未自动拉起商店，请点击下方按钮手动打开。';
+    if (titleEn) titleEn.textContent = 'Redirecting you to ' + storeEn + '…';
+    if (bodyEn) bodyEn.textContent = 'If the store does not open automatically within 2 seconds, tap the button below.';
+    if (primaryRedirectBtn) {
+      primaryRedirectBtn.href = route.redirectUrl;
+      primaryRedirectBtn.hidden = false;
+    }
+    if (cancelBtn) {
+      cancelBtn.hidden = false;
+      cancelBtn.addEventListener('click', function () {
+        if (redirectTimer) {
+          window.clearTimeout(redirectTimer);
+          redirectTimer = null;
+        }
+        cancelBtn.hidden = true;
+        if (titleZh) titleZh.textContent = '已取消自动跳转';
+        if (titleEn) titleEn.textContent = 'Auto-redirect cancelled';
+      });
+    }
+    redirectTimer = window.setTimeout(function () {
+      window.location.replace(route.redirectUrl);
+    }, 1500);
+  } else if (route.action === 'prelaunch') {
+    if (route.targetPlatform === 'ios') {
+      if (titleZh) titleZh.textContent = cfg.iosLive ? 'iOS 获取入口已就绪' : 'iOS 版本正在上线准备中';
+      if (bodyZh) bodyZh.textContent = cfg.iosLive
+        ? '你已关闭自动跳转，请点击下方 App Store 按钮前往下载。'
+        : 'App Store 公开页面审核上架后将自动直跳。如需优先体验或反馈，欢迎邮件联系 jwenbo52@gmail.com。';
+      if (titleEn) titleEn.textContent = cfg.iosLive ? 'Ready for Apple App Store' : 'iOS release is preparing for launch';
+      if (bodyEn) bodyEn.textContent = cfg.iosLive
+        ? 'Auto-redirect is paused. Tap Open App Store below whenever you are ready.'
+        : 'Direct App Store redirect will activate automatically upon release. Email jwenbo52@gmail.com for early updates.';
+    } else {
+      if (titleZh) titleZh.textContent = cfg.androidLive ? 'Android 获取入口已就绪' : 'Android 正在 Google Play 封闭测试中';
+      if (bodyZh) bodyZh.textContent = cfg.androidLive
+        ? '你已关闭自动跳转，请点击下方 Google Play 按钮前往下载。'
+        : '现可通过下方「加入 Google Play 测试」入口参与抢先体验，公开发布后本链接将自动直达商店页。';
+      if (titleEn) titleEn.textContent = cfg.androidLive ? 'Ready for Google Play' : 'Android is currently in Google Play Closed Testing';
+      if (bodyEn) bodyEn.textContent = cfg.androidLive
+        ? 'Auto-redirect is paused. Tap Open Google Play below whenever you are ready.'
+        : 'Join via the Google Play Testing link below, or check back once public rollout opens.';
+    }
+  } else {
+    if (titleZh) titleZh.textContent = '检测到桌面浏览器 · 手机扫码或选择对应商店';
+    if (bodyZh) bodyZh.textContent = '使用手机相机扫描右侧二维码可直接识别 iOS / Android，也可先在电脑浏览器体验云崖互动舞台。';
+    if (titleEn) titleEn.textContent = 'Desktop browser detected — scan QR or pick a store';
+    if (bodyEn) bodyEn.textContent = 'Scan the QR code with your phone to auto-route to iOS or Android, or try the Zen Cliff WebGL2 stage right on desktop.';
+  }
+
+  // Re-collect dynamic bilingual panels after updating badge innerHTML
+  zhPanels = document.querySelectorAll('[data-panel="zh"]');
+  enPanels = document.querySelectorAll('[data-panel="en"]');
+  applyLang(detectLang(), false);
+
+  // Copy button
+  var copyBtn = document.getElementById('btn-copy-link');
+  var copyFeedback = document.getElementById('copy-feedback');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = route.urls.shareUrl;
+      function showCopied() {
+        if (!copyFeedback) return;
+        copyFeedback.textContent = currentLang === 'en' ? 'Link copied!' : '链接已复制';
+        window.setTimeout(function () {
+          copyFeedback.textContent = '';
+        }, 2500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied, function () {
+          fallbackCopy(text);
+          showCopied();
+        });
+      } else {
+        fallbackCopy(text);
+        showCopied();
+      }
+    });
+  }
+
+  function fallbackCopy(text) {
+    var input = document.createElement('textarea');
+    input.value = text;
+    input.setAttribute('readonly', '');
+    input.style.position = 'fixed';
+    input.style.opacity = '0';
+    document.body.appendChild(input);
+    input.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(input);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1214">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+<title>404 · Cyberelax</title>
+<style>:root{--bg-page:#0f1214;--accent:#f5a45a;}</style>
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="./">
+      <img class="brand-icon" src="./assets/icon.svg" alt="Cyberelax" width="34" height="34">
+      <span>Cyberelax</span>
+    </a>
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="Language toggle">
+        <button type="button" id="btn-zh" aria-pressed="true">中文</button>
+        <button type="button" id="btn-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="error-shell">
+  <div class="container">
+    <div class="error-card">
+      <p class="error-code">404</p>
+      <div data-panel="zh" lang="zh-CN">
+        <h1 class="section-title">页面未找到</h1>
+        <p class="section-lede">你访问的链接可能已更新或输入有误。可以返回 Cyberelax 主页，或直接前往应用获取入口。</p>
+        <div class="stage-actions" style="margin-top:24px">
+          <a class="btn btn-primary" href="./">返回主页</a>
+          <a class="btn btn-secondary" href="./get/?src=web">获取 Cyberelax</a>
+        </div>
+      </div>
+      <div data-panel="en" lang="en" hidden>
+        <h1 class="section-title">Page Not Found</h1>
+        <p class="section-lede">The page you requested may have moved or no longer exists. Head back to the Cyberelax home page or open the app download router.</p>
+        <div class="stage-actions" style="margin-top:24px">
+          <a class="btn btn-primary" href="./">Back to Home</a>
+          <a class="btn btn-secondary" href="./get/?src=web">Get Cyberelax</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="./assets/landing.js"></script>
+</body>
+</html>
